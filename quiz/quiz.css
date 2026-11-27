@@ -69,14 +69,16 @@
 .answer-label{ font-size:13px; color:#c39a6a; letter-spacing:1px; }
 .answer-text{ font-size:clamp(30px, 9vw, 44px); font-weight:800; color:#e0609d; }
 
-.q-ko-big{
-  font-size:clamp(20px, 6vw, 27px); line-height:1.32; color:#4a2f75;
-  text-align:center; word-break:keep-all; font-weight:700;
+.q-en-big{
+  font-family:"Baloo 2", "Gowun Dodum", sans-serif; font-weight:800;
+  font-size:clamp(20px, 5.8vw, 27px); line-height:1.25; color:#4a2f75;
+  text-align:center; word-break:keep-all;
 }
-.q-ko-big.is-speaking{ color:#8d68ff; }
+.q-en-big.is-speaking{ color:#8d68ff; }
+.home-lead b{ color:#e0609d; }
 .q-heard{ font-size:13px; color:#9a86b8; text-align:center; min-height:17px; }
 
-.hint-text{ letter-spacing:6px; font-size:28px !important; }
+.hint-text{ letter-spacing:3px; font-size:28px !important; white-space:pre; font-family:"Baloo 2", sans-serif; }
 
 .answer-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:8px; }
 .btn-reveal{
@@ -93,5 +95,5 @@
 @media (max-height: 640px){
   .pic-card{ min-height:130px; }
   .pic{ font-size:64px; }
-  .q-ko-big{ font-size:19px; }
+  .q-en-big{ font-size:19px; }
 }

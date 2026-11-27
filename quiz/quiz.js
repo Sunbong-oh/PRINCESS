@@ -1,10 +1,10 @@
-/* Princess Talk — 🌟 오늘의 퀴즈 (4살 한국어 단답형)
+/* Princess Talk — 🌟 오늘의 퀴즈 (4살 영어 단답형)
 
    · 하루 10문제: 날짜로 정해져서 하루 종일 같은 10문제, 다음 날엔 다른 10문제.
      165문항을 주제가 골고루 섞이도록 한 줄로 세워 두고 날마다 10문제씩 앞으로 갑니다(약 16일 한 바퀴).
-   · 문제를 한국어로 읽어 주고(🔊), 아이는 말로 대답합니다.
-   · 🎤 말해보기: 정답 낱말이 들리면 자동 정답.
-   · 💡 힌트: 첫 글자와 글자 수(바 ○ ○)를 보여 주고 읽어 줍니다.
+   · 어른이 아주 쉬운 영어로 설명해 주고(🔊 천천히 읽어 줌), 아이는 영어 한 단어로 대답합니다.
+   · 🎤 말해보기: 영어 정답 낱말이 들리면 자동 정답.
+   · 💡 힌트: 첫 글자와 글자 수(B _ _ _ _ _)를 보여 주고 "It starts with B." 하고 읽어 줍니다.
    · 👀 정답 보기: 정답 그림과 말을 크게 보여 주고 읽어 줍니다. → ▶ 다음 문제
    · ⭕ 맞았어요: 부모님이 언제든 눌러 정답 처리(칭찬 + 스티커 + 다음 문제).
    · 10문제를 마치면 오늘 날짜에 출석 도장 👑 이 찍힙니다.
@@ -53,14 +53,15 @@
     d = d || new Date();
     return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
   }
-  function squash(s) {
+  function words(s) {
     return String(s == null ? '' : s).toLowerCase()
-      .replace(/[\s.,!?;:"'“”‘’()~\-]/g, '');
+      .replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
   const ROUND = 10;
-  const PRAISES = ['딩동댕! 정답이에요!', '우와, 맞았어요!', '최고예요!', '정말 잘했어요!', '똑똑해요!', '멋져요, 공주님!'];
-  const CHEERS = ['괜찮아요! 다음 문제도 해 볼까요?', '잘했어요! 이제 알았죠?', '좋아요, 하나 배웠어요!'];
+  const PRAISES = ['Great job!', 'Yes! Good job!', 'Wonderful!', 'You got it!', 'Super!', 'Amazing!'];
+  const CHEERS = ['괜찮아요! 다음 문제도 해 볼까요? 💪', '이제 알았죠? 따라 말해 봐요! 🌸', '하나 배웠어요! ⭐'];
+  const RATE = 0.72; /* 4살 귀에 맞춘 느린 속도 */
   const STICKERS = ['👑', '⭐', '💎', '🌸', '🦋', '🌟', '🎀', '🍓', '🍰', '🌈'];
   const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -123,20 +124,20 @@
     return out;
   }
 
-  /* ------------------------------ 음성 (한국어) ------------------------------ */
+  /* ------------------------------ 음성 (영어) ------------------------------ */
   const synth = window.speechSynthesis;
   let voice = null;
   function loadVoices() {
     if (!synth) return;
     const voices = synth.getVoices() || [];
     if (!voices.length) return;
-    const ko = voices.filter((v) => /^ko(-|_|$)/i.test(v.lang));
-    const prefer = ['Google 한국의', 'Yuna', 'Sora', 'Heami', 'SunHi', 'Microsoft Heami', 'Microsoft SunHi'];
+    const en = voices.filter((v) => /^en(-|_|$)/i.test(v.lang));
+    const prefer = ['Google US English', 'Samantha', 'Karen', 'Microsoft Aria', 'Microsoft Zira', 'Google UK English Female', 'Moira'];
     for (const name of prefer) {
-      const hit = ko.find((v) => v.name && v.name.indexOf(name) !== -1);
+      const hit = en.find((v) => v.name && v.name.indexOf(name) !== -1);
       if (hit) { voice = hit; return; }
     }
-    voice = ko[0] || null;
+    voice = en.find((v) => /female|woman/i.test(v.name)) || en[0] || null;
   }
   if (synth) {
     loadVoices();
@@ -158,9 +159,9 @@
       clearTimeout(speakTimer);
       synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR';
+      u.lang = 'en-US';
       if (voice) u.voice = voice;
-      u.rate = opts.rate || 0.88;
+      u.rate = opts.rate || RATE;
       u.pitch = opts.pitch || 1.12;
       const done = () => { if (my === speakSeq && opts.onend) opts.onend(); };
       u.onend = done;
@@ -181,10 +182,11 @@
   }
 
   /* ------------------------------ 힌트 ------------------------------ */
+  /* 'Ice cream' → 'I _ _   _ _ _ _ _' (첫 글자만 보여 주고 나머지는 빈칸) */
   function hintText(a) {
-    const chars = Array.from(String(a).replace(/\s+/g, ''));
+    const chars = Array.from(String(a).trim());
     if (!chars.length) return '';
-    return chars.map((ch, i) => (i === 0 ? ch : '○')).join(' ');
+    return chars.map((ch, i) => (i === 0 ? ch.toUpperCase() : (ch === ' ' ? ' ' : '_'))).join(' ');
   }
 
   /* ------------------------------ 화면 ------------------------------ */
@@ -304,6 +306,8 @@
     if (tag) { const tp = topicOf(c.t); tag.textContent = tp.emoji + ' ' + tp.ko; }
     const q = $('#q-text');
     if (q) q.textContent = c.q;
+    const ko = $('#q-ko');
+    if (ko) ko.textContent = c.ko || '';
     const heard = $('#q-heard');
     if (heard) heard.textContent = '';
 
@@ -374,7 +378,7 @@
     clearTimeout(advanceTimer);
     let moved = false;
     const go = () => { if (moved) return; moved = true; clearTimeout(advanceTimer); next(); };
-    speak(praise + ' 정답은 ' + c.a + '!', { rate: 0.95, pitch: 1.18, onend: () => { advanceTimer = setTimeout(go, 350); } });
+    speak(praise + ' ' + c.a + '!', { rate: 0.85, pitch: 1.18, onend: () => { advanceTimer = setTimeout(go, 350); } });
     advanceTimer = setTimeout(go, 4200); /* 음성이 없거나 멈춰도 넘어갑니다 */
   }
 
@@ -386,7 +390,7 @@
       const c = showAnswer();
       const btn = $('#btn-reveal');
       if (btn) btn.innerHTML = '다음 문제 <span>▶</span>';
-      speak('정답은, ' + c.a + '!', { rate: 0.85 });
+      speak('The answer is… ' + c.a + '! ' + c.a + '!', { rate: RATE });
       return;
     }
     /* 정답을 보고 넘어가기 — 틀려도 괜찮아요 */
@@ -407,8 +411,8 @@
     if (hint) hint.classList.toggle('is-hidden', !state.hintOn);
     if (btn) btn.classList.toggle('is-on', state.hintOn);
     if (state.hintOn && c) {
-      const first = Array.from(String(c.a).replace(/\s+/g, ''))[0];
-      speak('힌트! ' + first + ', 로 시작해요.', { rate: 0.85 });
+      const first = String(c.a).trim().charAt(0).toUpperCase();
+      speak('It starts with ' + first + '.', { rate: RATE });
     }
   }
 
@@ -463,7 +467,7 @@
       });
     }
     confetti(70);
-    speak(n + '문제 중에 ' + ok + '문제를 맞혔어요! 정말 잘했어요!', { rate: 0.92, pitch: 1.15 });
+    speak('Wonderful! You got ' + ok + '! Great job!', { rate: 0.85, pitch: 1.15 });
     show('result');
   }
 
@@ -486,18 +490,23 @@
     renderHome();
   }
 
-  /* ------------------------------ 마이크 (한국어) ------------------------------ */
+  /* ------------------------------ 마이크 (영어) ------------------------------ */
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recog = null;
   let listenTimer = null;
   let lastHeard = '';
 
+  /* 낱말 단위로 맞춰 봅니다: 'red' 는 'red', 'reds' 는 정답, 'bored' 는 아님.
+     'ice cream' 처럼 띄어 쓴 정답은 문장 안에 그 말이 이어서 들리면 정답. */
   function matches(text, item) {
-    const t = squash(text);
+    const t = words(text);
     if (!t || !item) return false;
+    const toks = t.split(' ');
     return (item.k || []).some((k) => {
-      const kk = squash(k);
-      return kk && t.indexOf(kk) >= 0;
+      const kk = words(k);
+      if (!kk) return false;
+      if (kk.indexOf(' ') >= 0) return (' ' + t + ' ').indexOf(' ' + kk + ' ') >= 0;
+      return toks.some((w) => w === kk || w === kk + 's' || w === kk + 'es');
     });
   }
 
@@ -519,7 +528,7 @@
     stopSpeak();
     const item = cur();
     const r = new SR();
-    r.lang = 'ko-KR';
+    r.lang = 'en-US';
     r.interimResults = true;
     r.maxAlternatives = 5;
     r.continuous = false;
@@ -527,7 +536,7 @@
     lastHeard = '';
     const btn = $('#btn-mic');
     if (btn) btn.classList.add('is-hot');
-    toast('듣고 있어요… 크게 말해 보세요!', '');
+    toast('듣고 있어요… 영어로 크게 말해 보세요!', '');
     r.onresult = (ev) => {
       if (recog !== r || cur() !== item) return;
       const all = [];

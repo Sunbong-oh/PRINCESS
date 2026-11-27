@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Princess Talk · 오늘의 퀴즈</title>
 <meta name="theme-color" content="#fbe3f3" />
-<meta name="description" content="4살 아이를 위한 쉬운 한국어 단답형 데일리 퀴즈. 색깔·동물·숫자·모양·반대말 등 하루 10문제가 매일 바뀌어요." />
+<meta name="description" content="4살 아이를 위한 아주 쉬운 영어 단답형 데일리 퀴즈. 쉬운 영어 설명을 듣고 영어 한 단어로 대답해요. 하루 10문제가 매일 바뀌어요." />
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="../assets/icon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Gowun+Dodum&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../talk/talk.css?v=20261127a" />
-<link rel="stylesheet" href="quiz.css?v=20261127a" />
+<link rel="stylesheet" href="../talk/talk.css?v=20261127b" />
+<link rel="stylesheet" href="quiz.css?v=20261127b" />
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
@@ -37,7 +37,7 @@
         <p class="brand-sub" id="today-date">—</p>
       </header>
 
-      <p class="home-lead">문제를 듣고 말로 대답해요! <span>쉬운 한 단어 퀴즈 · 하루 10문제</span></p>
+      <p class="home-lead">쉬운 영어 설명을 듣고, 영어 한 단어로 대답해요! <span>“It is yellow. Monkeys love it.” → <b>Banana!</b></span></p>
 
       <div class="topic-chips" id="topic-chips" aria-label="오늘 나올 주제"></div>
 
@@ -55,7 +55,7 @@
         <div class="sticker-list" id="home-sticker-list"></div>
       </div>
 
-      <p class="parent-tip">👩‍👧 부모님 팁: 문제를 읽어 주고 아이가 말로 대답하면 <b>⭕ 맞았어요</b>를 눌러 주세요.</p>
+      <p class="parent-tip">👩‍👧 부모님 팁: 영어 설명을 천천히 읽어 주세요(🔊도 돼요). 아이가 영어로 대답하면 <b>⭕ 맞았어요</b>!</p>
     </div>
   </section>
 
@@ -87,7 +87,8 @@
         </div>
 
         <div class="ask">
-          <p class="q-ko-big" id="q-text">—</p>
+          <p class="q-en-big" id="q-text">—</p>
+          <p class="q-ko" id="q-ko"></p>
           <p class="q-heard" id="q-heard"></p>
 
           <div class="ask-tools">
@@ -97,7 +98,7 @@
           </div>
 
           <div class="hint-card is-hidden" id="hint-card">
-            <p class="hint-label">이 글자로 시작해요</p>
+            <p class="hint-label">It starts with… (이 글자로 시작해요)</p>
             <p class="hint-text" id="hint-text">—</p>
           </div>
 
@@ -131,7 +132,7 @@
 
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<script src="quiz-data.js?v=20261127a"></script>
-<script src="quiz.js?v=20261127a"></script>
+<script src="quiz-data.js?v=20261127b"></script>
+<script src="quiz.js?v=20261127b"></script>
 </body>
 </html>

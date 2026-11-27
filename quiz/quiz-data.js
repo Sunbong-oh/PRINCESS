@@ -1,234 +1,228 @@
-/* Princess Talk — 🌟 오늘의 퀴즈 (4살 한국어 단답형) 문항 데이터
+/* Princess Talk — 🌟 오늘의 퀴즈 (4살 영어 단답형) 문항 데이터
+   어른이 아주 쉬운 영어 문장 2~3개로 설명하면(🔊 로 들려줌), 아이는 영어 한 단어로 대답합니다.
    11가지 주제 × 15문항 = 165문항. 하루 10문제가 날짜에 맞춰 정해지고(하루 종일 같은 10문제),
    다음 날엔 다른 10문제가 나옵니다. 약 16일 동안 겹치지 않고 모두 돌아갑니다.
 
-   한 문항 모양:
-     { q: '질문(부모님이 읽어 주거나 🔊로 들려줌)',
-       a: '정답(화면·음성으로 알려 줄 말)',
-       k: ['말해보기에서 정답으로 칠 낱말', ...],   // 띄어쓰기 무시, 하나라도 들리면 정답
-       p: '문제 그림(이모지) — 정답을 미리 보여 주지 않는 단서',
-       e: '정답 그림(이모지) — 정답 보기 때 크게 보여 줌' }
+   한 문항 모양: Q(주제, 영어 설명, 한국어 뜻, 정답, 정답으로 칠 낱말들, 문제 그림, 정답 그림)
+     · 영어 설명 : 4살이 아는 쉬운 낱말로, 짧은 문장 2~3개 + 질문
+     · 정답      : 영어 한 단어(또는 아주 짧은 말)
+     · 낱말들    : 🎤 말해보기에서 정답으로 칠 낱말(소문자). 하나라도 들리면 정답. 복수형 s 도 정답.
+     · 문제 그림 : 정답을 미리 보여 주지 않는 단서 이모지
+     · 정답 그림 : 정답 보기 때 크게 보여 줄 이모지
 */
 
 const QUIZ_TOPICS = [
-  { id: 'color',  ko: '색깔',    emoji: '🎨' },
-  { id: 'animal', ko: '동물',    emoji: '🐾' },
-  { id: 'count',  ko: '숫자',    emoji: '🔢' },
-  { id: 'food',   ko: '과일·음식', emoji: '🍓' },
-  { id: 'shape',  ko: '모양',    emoji: '🔺' },
-  { id: 'opp',    ko: '반대말',  emoji: '🔄' },
-  { id: 'body',   ko: '우리 몸', emoji: '👀' },
-  { id: 'ride',   ko: '탈것',    emoji: '🚗' },
-  { id: 'sky',    ko: '날씨·계절', emoji: '🌈' },
-  { id: 'life',   ko: '생활',    emoji: '🏠' },
-  { id: 'tale',   ko: '공주·동화', emoji: '👑' }
+  { id: 'color',  ko: '색깔',      en: 'Colors',   emoji: '🎨' },
+  { id: 'animal', ko: '동물',      en: 'Animals',  emoji: '🐾' },
+  { id: 'count',  ko: '숫자',      en: 'Numbers',  emoji: '🔢' },
+  { id: 'food',   ko: '과일·음식', en: 'Food',     emoji: '🍓' },
+  { id: 'shape',  ko: '모양',      en: 'Shapes',   emoji: '🔺' },
+  { id: 'opp',    ko: '반대말',    en: 'Opposites', emoji: '🔄' },
+  { id: 'body',   ko: '우리 몸',   en: 'My Body',  emoji: '👀' },
+  { id: 'ride',   ko: '탈것',      en: 'Vehicles', emoji: '🚗' },
+  { id: 'sky',    ko: '날씨·계절', en: 'Weather',  emoji: '🌈' },
+  { id: 'life',   ko: '생활',      en: 'Every Day', emoji: '🏠' },
+  { id: 'tale',   ko: '공주·동화', en: 'Fairy Tales', emoji: '👑' }
 ];
 
-const RED = ['빨간', '빨강', '빨갛'];
-const YELLOW = ['노란', '노랑', '노랗'];
-const GREEN = ['초록', '녹색', '연두'];
-const BLUE = ['파란', '파랑', '파랗'];
-const WHITE = ['하얀', '하양', '하얗', '흰', '흰색'];
-const ORANGE = ['주황', '오렌지'];
-const PURPLE = ['보라'];
-const BLACK = ['까만', '까맣', '검정', '검은', '깜장', '검'];
-const PINK = ['분홍', '핑크'];
-const CIRCLE = ['동그라미', '동그란', '동그랗', '둥근', '원'];
-const TRI = ['세모', '삼각'];
-const SQUARE = ['네모', '사각'];
-const N1 = ['1', '한', '하나', '일'];
-const N2 = ['2', '두', '둘'];
-const N3 = ['3', '세', '셋', '삼'];
-const N4 = ['4', '네', '넷'];
-const N5 = ['5', '다섯', '오개', '오마리'];
+function Q(t, q, ko, a, k, p, e) { return { t: t, q: q, ko: ko, a: a, k: k, p: p, e: e }; }
+
+const N1 = ['one', '1', 'won'];
+const N2 = ['two', '2', 'too'];
+const N3 = ['three', '3', 'tree', 'free'];
+const N4 = ['four', '4', 'for'];
+const N5 = ['five', '5'];
+const CIRCLE = ['circle', 'round', 'circles'];
+const TRI = ['triangle', 'triangles'];
+const SQUARE = ['square', 'rectangle', 'squares'];
 
 const QUIZ_ITEMS = [
-  /* ---------------- 🎨 색깔 ---------------- */
-  { t: 'color', q: '바나나는 무슨 색이에요?', a: '노란색', k: YELLOW, p: '🍌', e: '💛' },
-  { t: 'color', q: '딸기는 무슨 색이에요?', a: '빨간색', k: RED, p: '🍓', e: '❤️' },
-  { t: 'color', q: '나뭇잎은 무슨 색이에요?', a: '초록색', k: GREEN, p: '🍃', e: '💚' },
-  { t: 'color', q: '바다는 무슨 색이에요?', a: '파란색', k: BLUE, p: '🌊', e: '💙' },
-  { t: 'color', q: '구름은 무슨 색이에요?', a: '하얀색', k: WHITE, p: '☁️', e: '🤍' },
-  { t: 'color', q: '귤은 무슨 색이에요?', a: '주황색', k: ORANGE, p: '🍊', e: '🧡' },
-  { t: 'color', q: '포도는 무슨 색이에요?', a: '보라색', k: PURPLE, p: '🍇', e: '💜' },
-  { t: 'color', q: '깜깜한 밤하늘은 무슨 색이에요?', a: '까만색', k: BLACK, p: '🌃', e: '🖤' },
-  { t: 'color', q: '불을 끄는 소방차는 무슨 색이에요?', a: '빨간색', k: RED, p: '🚒', e: '❤️' },
-  { t: 'color', q: '삐약삐약 병아리는 무슨 색이에요?', a: '노란색', k: YELLOW, p: '🐥', e: '💛' },
-  { t: 'color', q: '토끼가 좋아하는 당근은 무슨 색이에요?', a: '주황색', k: ORANGE, p: '🥕', e: '🧡' },
-  { t: 'color', q: '가지는 무슨 색이에요?', a: '보라색', k: PURPLE, p: '🍆', e: '💜' },
-  { t: 'color', q: '개굴개굴 개구리는 무슨 색이에요?', a: '초록색', k: GREEN, p: '🐸', e: '💚' },
-  { t: 'color', q: '눈사람은 무슨 색이에요?', a: '하얀색', k: WHITE, p: '⛄', e: '🤍' },
-  { t: 'color', q: '봄에 피는 벚꽃은 무슨 색이에요?', a: '분홍색', k: PINK, p: '🌸', e: '🩷' },
+  /* ---------------- 🎨 Colors ---------------- */
+  Q('color', 'Look! A banana. What color is it?', '바나나예요. 무슨 색이에요?', 'Yellow', ['yellow'], '🍌', '💛'),
+  Q('color', 'Look! A strawberry. What color is it?', '딸기예요. 무슨 색이에요?', 'Red', ['red', 'read'], '🍓', '❤️'),
+  Q('color', 'Look! A leaf. What color is it?', '나뭇잎이에요. 무슨 색이에요?', 'Green', ['green'], '🍃', '💚'),
+  Q('color', 'Look! The sea. What color is it?', '바다예요. 무슨 색이에요?', 'Blue', ['blue', 'blew'], '🌊', '💙'),
+  Q('color', 'Look! A cloud. What color is it?', '구름이에요. 무슨 색이에요?', 'White', ['white'], '☁️', '🤍'),
+  Q('color', 'Look! An orange. What color is it?', '오렌지예요. 무슨 색이에요?', 'Orange', ['orange'], '🍊', '🧡'),
+  Q('color', 'Look! Grapes. What color are they?', '포도예요. 무슨 색이에요?', 'Purple', ['purple', 'violet'], '🍇', '💜'),
+  Q('color', 'It is night. The sky is dark. What color is it?', '밤이에요. 하늘이 깜깜해요. 무슨 색이에요?', 'Black', ['black'], '🌃', '🖤'),
+  Q('color', 'Look! A fire truck. What color is it?', '소방차예요. 무슨 색이에요?', 'Red', ['red', 'read'], '🚒', '❤️'),
+  Q('color', 'Look! A baby chick. Peep peep! What color is it?', '병아리예요. 삐약삐약! 무슨 색이에요?', 'Yellow', ['yellow'], '🐥', '💛'),
+  Q('color', 'Look! A carrot. Bunnies love it. What color is it?', '당근이에요. 토끼가 좋아해요. 무슨 색이에요?', 'Orange', ['orange'], '🥕', '🧡'),
+  Q('color', 'Look! An eggplant. What color is it?', '가지예요. 무슨 색이에요?', 'Purple', ['purple', 'violet'], '🍆', '💜'),
+  Q('color', 'Look! A frog. Ribbit ribbit! What color is it?', '개구리예요. 개굴개굴! 무슨 색이에요?', 'Green', ['green'], '🐸', '💚'),
+  Q('color', 'Look! A snowman. What color is it?', '눈사람이에요. 무슨 색이에요?', 'White', ['white'], '⛄', '🤍'),
+  Q('color', 'Look! A pretty flower. What color is it?', '예쁜 꽃이에요. 무슨 색이에요?', 'Pink', ['pink'], '🌸', '🩷'),
 
-  /* ---------------- 🐾 동물 ---------------- */
-  { t: 'animal', q: '멍멍! 하고 짖는 동물은 누구예요?', a: '강아지', k: ['강아지', '개', '멍멍이', '댕댕이'], p: '🔊❓', e: '🐶' },
-  { t: 'animal', q: '야옹~ 하고 우는 동물은 누구예요?', a: '고양이', k: ['고양이', '야옹이', '냥이'], p: '🔊❓', e: '🐱' },
-  { t: 'animal', q: '음매~ 하고 우유를 주는 동물은 누구예요?', a: '소', k: ['소', '젖소', '송아지'], p: '🥛❓', e: '🐮' },
-  { t: 'animal', q: '꿀꿀! 코가 동그란 동물은 누구예요?', a: '돼지', k: ['돼지', '꿀꿀이'], p: '🔊❓', e: '🐷' },
-  { t: 'animal', q: '꼬끼오! 아침에 우는 동물은 누구예요?', a: '닭', k: ['닭', '수탉', '꼬꼬', '닥'], p: '🌅❓', e: '🐔' },
-  { t: 'animal', q: '코가 아주 아주 긴 동물은 누구예요?', a: '코끼리', k: ['코끼리'], p: '👃❓', e: '🐘' },
-  { t: 'animal', q: '목이 아주 아주 긴 동물은 누구예요?', a: '기린', k: ['기린'], p: '📏❓', e: '🦒' },
-  { t: 'animal', q: '귀가 길고 깡충깡충 뛰는 동물은 누구예요?', a: '토끼', k: ['토끼'], p: '👂❓', e: '🐰' },
-  { t: 'animal', q: '등에 딱딱한 집을 지고 엉금엉금 걷는 동물은?', a: '거북이', k: ['거북'], p: '🏠❓', e: '🐢' },
-  { t: 'animal', q: '물속에서 지느러미로 헤엄치는 동물은?', a: '물고기', k: ['물고기', '고기', '생선', '금붕어'], p: '💧❓', e: '🐟' },
-  { t: 'animal', q: '윙윙~ 꽃에서 꿀을 모으는 곤충은?', a: '꿀벌', k: ['벌'], p: '🌼❓', e: '🐝' },
-  { t: 'animal', q: '어흥! 동물의 왕은 누구예요?', a: '사자', k: ['사자', '호랑이'], p: '👑❓', e: '🦁' },
-  { t: 'animal', q: '나무를 잘 타고 바나나를 좋아하는 동물은?', a: '원숭이', k: ['원숭이'], p: '🍌❓', e: '🐒' },
-  { t: 'animal', q: '추운 남극에 살고 뒤뚱뒤뚱 걷는 새는?', a: '펭귄', k: ['펭귄', '펭귄이'], p: '🧊❓', e: '🐧' },
-  { t: 'animal', q: '털이 복슬복슬, 메에~ 하고 우는 동물은?', a: '양', k: ['양', '염소'], p: '☁️❓', e: '🐑' },
+  /* ---------------- 🐾 Animals ---------------- */
+  Q('animal', 'It says "Woof woof!" What animal is it?', '"멍멍!" 해요. 무슨 동물이에요?', 'Dog', ['dog', 'puppy', 'doggy', 'doggie'], '🔊❓', '🐶'),
+  Q('animal', 'It says "Meow!" What animal is it?', '"야옹!" 해요. 무슨 동물이에요?', 'Cat', ['cat', 'kitty', 'kitten'], '🔊❓', '🐱'),
+  Q('animal', 'It says "Moo!" It gives us milk. What animal is it?', '"음매!" 해요. 우유를 줘요. 무슨 동물이에요?', 'Cow', ['cow'], '🥛❓', '🐮'),
+  Q('animal', 'It says "Oink oink!" It is pink. What animal is it?', '"꿀꿀!" 해요. 분홍색이에요. 무슨 동물이에요?', 'Pig', ['pig', 'piggy'], '🔊❓', '🐷'),
+  Q('animal', 'It says "Cock-a-doodle-doo!" in the morning. What animal is it?', '아침에 "꼬끼오!" 해요. 무슨 동물이에요?', 'Chicken', ['chicken', 'rooster', 'hen'], '🌅❓', '🐔'),
+  Q('animal', 'It is very big. It has a long, long nose. What animal is it?', '아주 커요. 코가 아주 길어요. 무슨 동물이에요?', 'Elephant', ['elephant'], '👃❓', '🐘'),
+  Q('animal', 'It is very tall. It has a long, long neck. What animal is it?', '아주 키가 커요. 목이 아주 길어요. 무슨 동물이에요?', 'Giraffe', ['giraffe'], '📏❓', '🦒'),
+  Q('animal', 'It has long ears. It hops, hop hop! What animal is it?', '귀가 길어요. 깡충깡충 뛰어요. 무슨 동물이에요?', 'Rabbit', ['rabbit', 'bunny'], '👂❓', '🐰'),
+  Q('animal', 'It is very slow. It has a hard shell. What animal is it?', '아주 느려요. 딱딱한 등껍질이 있어요. 무슨 동물이에요?', 'Turtle', ['turtle', 'tortoise'], '🏠❓', '🐢'),
+  Q('animal', 'It lives in the water. It can swim. What animal is it?', '물속에 살아요. 헤엄쳐요. 무슨 동물이에요?', 'Fish', ['fish'], '💧❓', '🐟'),
+  Q('animal', 'It says "Buzz buzz!" It makes honey. What is it?', '"윙윙!" 해요. 꿀을 만들어요. 뭐예요?', 'Bee', ['bee', 'bees', 'honeybee'], '🌼❓', '🐝'),
+  Q('animal', 'It says "Roar!" It is the king of animals. What animal is it?', '"어흥!" 해요. 동물의 왕이에요. 무슨 동물이에요?', 'Lion', ['lion'], '👑❓', '🦁'),
+  Q('animal', 'It climbs trees. It loves bananas. What animal is it?', '나무를 타요. 바나나를 좋아해요. 무슨 동물이에요?', 'Monkey', ['monkey'], '🍌❓', '🐒'),
+  Q('animal', 'It is a bird. It cannot fly. It lives on the ice. What is it?', '새예요. 날지 못해요. 얼음 위에 살아요. 뭐예요?', 'Penguin', ['penguin'], '🧊❓', '🐧'),
+  Q('animal', 'It says "Baa!" It is soft and white. What animal is it?', '"메에!" 해요. 하얗고 폭신해요. 무슨 동물이에요?', 'Sheep', ['sheep', 'lamb'], '☁️❓', '🐑'),
 
-  /* ---------------- 🔢 숫자 ---------------- */
-  { t: 'count', q: '사과가 몇 개 있어요?', a: '세 개', k: N3, p: '🍎🍎🍎', e: '3️⃣' },
-  { t: 'count', q: '별이 몇 개 있어요?', a: '두 개', k: N2, p: '⭐⭐', e: '2️⃣' },
-  { t: 'count', q: '병아리가 몇 마리 있어요?', a: '네 마리', k: N4, p: '🐥🐥🐥🐥', e: '4️⃣' },
-  { t: 'count', q: '풍선이 몇 개 있어요?', a: '한 개', k: N1, p: '🎈', e: '1️⃣' },
-  { t: 'count', q: '꽃이 몇 송이 있어요?', a: '다섯 송이', k: N5, p: '🌷🌷🌷🌷🌷', e: '5️⃣' },
-  { t: 'count', q: '한 손에 손가락이 몇 개 있어요?', a: '다섯 개', k: N5, p: '🖐️', e: '5️⃣' },
-  { t: 'count', q: '하나, 둘… 그다음은 뭐예요?', a: '셋', k: N3, p: '1️⃣2️⃣❓', e: '3️⃣' },
-  { t: 'count', q: '하나, 둘, 셋… 그다음은 뭐예요?', a: '넷', k: N4, p: '1️⃣2️⃣3️⃣❓', e: '4️⃣' },
-  { t: 'count', q: '자동차가 몇 대 있어요?', a: '두 대', k: N2, p: '🚗🚗', e: '2️⃣' },
-  { t: 'count', q: '우리 얼굴에 눈은 몇 개 있어요?', a: '두 개', k: N2, p: '🙂', e: '👀' },
-  { t: 'count', q: '우리 얼굴에 코는 몇 개 있어요?', a: '한 개', k: N1, p: '🙂', e: '👃' },
-  { t: 'count', q: '오리가 몇 마리 있어요?', a: '다섯 마리', k: N5, p: '🦆🦆🦆🦆🦆', e: '5️⃣' },
-  { t: 'count', q: '쿠키가 몇 개 있어요?', a: '네 개', k: N4, p: '🍪🍪🍪🍪', e: '4️⃣' },
-  { t: 'count', q: '사과 두 개에 한 개를 더하면 몇 개예요?', a: '세 개', k: N3, p: '🍎🍎 ➕ 🍎', e: '3️⃣' },
-  { t: 'count', q: '곰돌이 셋 중에 하나가 집에 갔어요. 몇 마리 남았어요?', a: '두 마리', k: N2, p: '🧸🧸🧸', e: '🧸🧸' },
+  /* ---------------- 🔢 Numbers ---------------- */
+  Q('count', 'Look at the apples. How many apples?', '사과를 봐요. 몇 개예요?', 'Three', N3, '🍎🍎🍎', '3️⃣'),
+  Q('count', 'Look at the stars. How many stars?', '별을 봐요. 몇 개예요?', 'Two', N2, '⭐⭐', '2️⃣'),
+  Q('count', 'Look at the chicks. How many chicks?', '병아리를 봐요. 몇 마리예요?', 'Four', N4, '🐥🐥🐥🐥', '4️⃣'),
+  Q('count', 'Look at the balloon. How many balloons?', '풍선을 봐요. 몇 개예요?', 'One', N1, '🎈', '1️⃣'),
+  Q('count', 'Look at the flowers. How many flowers?', '꽃을 봐요. 몇 송이예요?', 'Five', N5, '🌷🌷🌷🌷🌷', '5️⃣'),
+  Q('count', 'Look at my hand. How many fingers?', '손을 봐요. 손가락이 몇 개예요?', 'Five', N5, '🖐️', '5️⃣'),
+  Q('count', 'One, two… what comes next?', '하나, 둘… 다음은 뭐예요?', 'Three', N3, '1️⃣2️⃣❓', '3️⃣'),
+  Q('count', 'One, two, three… what comes next?', '하나, 둘, 셋… 다음은 뭐예요?', 'Four', N4, '1️⃣2️⃣3️⃣❓', '4️⃣'),
+  Q('count', 'Look at the cars. How many cars?', '자동차를 봐요. 몇 대예요?', 'Two', N2, '🚗🚗', '2️⃣'),
+  Q('count', 'Touch your eyes. How many eyes do you have?', '눈을 만져 봐요. 눈이 몇 개예요?', 'Two', N2, '🙂', '👀'),
+  Q('count', 'Touch your nose. How many noses do you have?', '코를 만져 봐요. 코가 몇 개예요?', 'One', N1, '🙂', '👃'),
+  Q('count', 'Look at the ducks. Quack quack! How many ducks?', '오리를 봐요. 꽥꽥! 몇 마리예요?', 'Five', N5, '🦆🦆🦆🦆🦆', '5️⃣'),
+  Q('count', 'Look at the cookies. Yummy! How many cookies?', '쿠키를 봐요. 맛있겠다! 몇 개예요?', 'Four', N4, '🍪🍪🍪🍪', '4️⃣'),
+  Q('count', 'Two apples and one more apple. How many apples?', '사과 두 개에 하나 더. 몇 개예요?', 'Three', N3, '🍎🍎 ➕ 🍎', '3️⃣'),
+  Q('count', 'Three bears. One bear goes home. How many bears now?', '곰 세 마리. 한 마리가 집에 가요. 이제 몇 마리예요?', 'Two', N2, '🧸🧸🧸', '🧸🧸'),
 
-  /* ---------------- 🍓 과일·음식 ---------------- */
-  { t: 'food', q: '노랗고 길쭉하고, 원숭이가 좋아하는 과일은?', a: '바나나', k: ['바나나'], p: '🐒❓', e: '🍌' },
-  { t: 'food', q: '빨갛고 동그랗고, 아삭아삭한 과일은?', a: '사과', k: ['사과'], p: '❤️❓', e: '🍎' },
-  { t: 'food', q: '겉은 초록 줄무늬, 속은 빨간 여름 과일은?', a: '수박', k: ['수박'], p: '☀️❓', e: '🍉' },
-  { t: 'food', q: '작은 보라색 알이 송이송이 달린 과일은?', a: '포도', k: ['포도'], p: '💜❓', e: '🍇' },
-  { t: 'food', q: '빨갛고 작고, 겉에 씨가 콕콕 박힌 과일은?', a: '딸기', k: ['딸기'], p: '❤️❓', e: '🍓' },
-  { t: 'food', q: '꼬꼬닭이 낳는 하얗고 동그란 것은?', a: '달걀', k: ['달걀', '계란', '알'], p: '🐔❓', e: '🥚' },
-  { t: 'food', q: '소가 주는 하얀 음료는 뭐예요?', a: '우유', k: ['우유'], p: '🐮❓', e: '🥛' },
-  { t: 'food', q: '토끼가 좋아하는 주황색 채소는?', a: '당근', k: ['당근'], p: '🐰❓', e: '🥕' },
-  { t: 'food', q: '생일에 촛불을 켜고 먹는 것은?', a: '케이크', k: ['케이크', '케익', '케잌'], p: '🕯️❓', e: '🎂' },
-  { t: 'food', q: '밥그릇에 담아 먹는 하얀 것은?', a: '밥', k: ['밥', '쌀'], p: '🥢❓', e: '🍚' },
-  { t: 'food', q: '차갑고 달콤해서 여름에 먹는, 사르르 녹는 간식은?', a: '아이스크림', k: ['아이스크림', '아이스', '빙수'], p: '☀️❓', e: '🍦' },
-  { t: 'food', q: '껍질을 까서 먹는 주황색 겨울 과일은?', a: '귤', k: ['귤', '감귤', '오렌지', '한라봉'], p: '❄️❓', e: '🍊' },
-  { t: 'food', q: '노랗고, 먹으면 아주 신 과일은?', a: '레몬', k: ['레몬'], p: '😖❓', e: '🍋' },
-  { t: 'food', q: '동그랗고 치즈가 쭈욱 늘어나는 음식은?', a: '피자', k: ['피자'], p: '🧀❓', e: '🍕' },
-  { t: 'food', q: '꿀벌이 만들고 곰돌이가 좋아하는 달콤한 것은?', a: '꿀', k: ['꿀'], p: '🐝❓', e: '🍯' },
+  /* ---------------- 🍓 Food ---------------- */
+  Q('food', 'It is yellow. It is long. Monkeys love it. What is it?', '노래요. 길쭉해요. 원숭이가 좋아해요. 뭐예요?', 'Banana', ['banana'], '🐒❓', '🍌'),
+  Q('food', 'It is red. It is round. It goes crunch! What fruit is it?', '빨개요. 동그래요. 아삭! 무슨 과일이에요?', 'Apple', ['apple'], '❤️❓', '🍎'),
+  Q('food', 'It is big and green outside. It is red inside. What fruit is it?', '겉은 크고 초록색, 속은 빨개요. 무슨 과일이에요?', 'Watermelon', ['watermelon', 'water melon'], '☀️❓', '🍉'),
+  Q('food', 'They are small and purple. They grow together. What fruit is it?', '작고 보라색이에요. 송이송이 달려요. 무슨 과일이에요?', 'Grapes', ['grape', 'grapes'], '💜❓', '🍇'),
+  Q('food', 'It is small and red. It has tiny seeds outside. What fruit is it?', '작고 빨개요. 겉에 작은 씨가 있어요. 무슨 과일이에요?', 'Strawberry', ['strawberry', 'strawberries'], '❤️❓', '🍓'),
+  Q('food', 'A chicken lays it. It is white and round. What is it?', '닭이 낳아요. 하얗고 동그래요. 뭐예요?', 'Egg', ['egg', 'eggs'], '🐔❓', '🥚'),
+  Q('food', 'It is white. You drink it. Cows give it. What is it?', '하얘요. 마셔요. 소가 줘요. 뭐예요?', 'Milk', ['milk'], '🐮❓', '🥛'),
+  Q('food', 'It is orange and long. Bunnies love it. What is it?', '주황색이고 길쭉해요. 토끼가 좋아해요. 뭐예요?', 'Carrot', ['carrot', 'carrots'], '🐰❓', '🥕'),
+  Q('food', 'It is sweet. It has candles. We eat it on birthdays. What is it?', '달콤해요. 초가 있어요. 생일에 먹어요. 뭐예요?', 'Cake', ['cake', 'birthday cake'], '🕯️❓', '🎂'),
+  Q('food', 'It is cold and sweet. It melts in summer. What is it?', '차갑고 달콤해요. 여름에 녹아요. 뭐예요?', 'Ice cream', ['ice cream', 'icecream'], '☀️❓', '🍦'),
+  Q('food', 'It is yellow. It is very, very sour. What fruit is it?', '노래요. 아주아주 셔요. 무슨 과일이에요?', 'Lemon', ['lemon'], '😖❓', '🍋'),
+  Q('food', 'It is round. It has cheese on top. What is it?', '동그래요. 위에 치즈가 있어요. 뭐예요?', 'Pizza', ['pizza'], '🧀❓', '🍕'),
+  Q('food', 'Bees make it. Bears love it. It is sweet. What is it?', '벌이 만들어요. 곰이 좋아해요. 달콤해요. 뭐예요?', 'Honey', ['honey'], '🐝❓', '🍯'),
+  Q('food', 'It is sweet. It is on a stick. You lick it. What is it?', '달콤해요. 막대에 꽂혀 있어요. 핥아 먹어요. 뭐예요?', 'Lollipop', ['lollipop', 'candy', 'lolly'], '🍭❓', '🍭'),
+  Q('food', 'It is brown and sweet. It can melt. What is it?', '갈색이고 달콤해요. 녹을 수 있어요. 뭐예요?', 'Chocolate', ['chocolate'], '🟫❓', '🍫'),
 
-  /* ---------------- 🔺 모양 ---------------- */
-  { t: 'shape', q: '공은 무슨 모양이에요?', a: '동그라미', k: CIRCLE, p: '⚽', e: '⚪' },
-  { t: 'shape', q: '뾰족한 곳이 세 개 있는 모양은?', a: '세모', k: TRI, p: '✏️❓', e: '🔺' },
-  { t: 'shape', q: '뾰족한 곳이 네 개 있는 모양은?', a: '네모', k: SQUARE, p: '✏️❓', e: '🟥' },
-  { t: 'shape', q: '밤하늘에 반짝반짝, 뾰족뾰족한 모양은?', a: '별', k: ['별'], p: '🌃❓', e: '⭐' },
-  { t: 'shape', q: '"사랑해!" 할 때 그리는 모양은?', a: '하트', k: ['하트'], p: '🥰❓', e: '❤️' },
-  { t: 'shape', q: '피자 한 조각은 무슨 모양이에요?', a: '세모', k: TRI, p: '🍕', e: '🔺' },
-  { t: 'shape', q: '텔레비전은 무슨 모양이에요?', a: '네모', k: SQUARE, p: '📺', e: '🟥' },
-  { t: 'shape', q: '보름달은 무슨 모양이에요?', a: '동그라미', k: CIRCLE, p: '🌕', e: '⚪' },
-  { t: 'shape', q: '동전은 무슨 모양이에요?', a: '동그라미', k: CIRCLE, p: '🪙', e: '⚪' },
-  { t: 'shape', q: '문은 무슨 모양이에요?', a: '네모', k: SQUARE, p: '🚪', e: '🟥' },
-  { t: 'shape', q: '삼각김밥은 무슨 모양이에요?', a: '세모', k: TRI, p: '🍙', e: '🔺' },
-  { t: 'shape', q: '선물 상자는 무슨 모양이에요?', a: '네모', k: SQUARE, p: '🎁', e: '🟥' },
-  { t: 'shape', q: '자동차 바퀴는 무슨 모양이에요?', a: '동그라미', k: CIRCLE, p: '🛞', e: '⚪' },
-  { t: 'shape', q: '집 지붕은 무슨 모양이에요?', a: '세모', k: TRI, p: '🏠', e: '🔺' },
-  { t: 'shape', q: '손톱처럼 휘어진 밤하늘 모양은?', a: '달', k: ['달', '초승달'], p: '🌃❓', e: '🌙' },
+  /* ---------------- 🔺 Shapes ---------------- */
+  Q('shape', 'Look at the ball. What shape is it?', '공을 봐요. 무슨 모양이에요?', 'Circle', CIRCLE, '⚽', '⚪'),
+  Q('shape', 'It has three sides. What shape is it?', '변이 세 개예요. 무슨 모양이에요?', 'Triangle', TRI, '✏️❓', '🔺'),
+  Q('shape', 'It has four sides. They are all the same. What shape is it?', '변이 네 개, 길이가 다 같아요. 무슨 모양이에요?', 'Square', SQUARE, '✏️❓', '🟥'),
+  Q('shape', 'It twinkles in the night sky. What shape is it?', '밤하늘에서 반짝반짝해요. 무슨 모양이에요?', 'Star', ['star', 'stars'], '🌃❓', '⭐'),
+  Q('shape', 'I love you! What shape is it?', '사랑해요! 무슨 모양이에요?', 'Heart', ['heart', 'hearts'], '🥰❓', '❤️'),
+  Q('shape', 'Look at the pizza slice. What shape is it?', '피자 한 조각을 봐요. 무슨 모양이에요?', 'Triangle', TRI, '🍕', '🔺'),
+  Q('shape', 'Look at the TV. What shape is it?', '텔레비전을 봐요. 무슨 모양이에요?', 'Square', SQUARE, '📺', '🟥'),
+  Q('shape', 'Look at the full moon. What shape is it?', '보름달을 봐요. 무슨 모양이에요?', 'Circle', CIRCLE, '🌕', '⚪'),
+  Q('shape', 'Look at the coin. What shape is it?', '동전을 봐요. 무슨 모양이에요?', 'Circle', CIRCLE, '🪙', '⚪'),
+  Q('shape', 'Look at the gift box. What shape is it?', '선물 상자를 봐요. 무슨 모양이에요?', 'Square', SQUARE, '🎁', '🟥'),
+  Q('shape', 'Look at the rice ball. What shape is it?', '삼각김밥을 봐요. 무슨 모양이에요?', 'Triangle', TRI, '🍙', '🔺'),
+  Q('shape', 'Look at the window. What shape is it?', '창문을 봐요. 무슨 모양이에요?', 'Square', SQUARE, '🪟', '🟥'),
+  Q('shape', 'Look at the wheel. It goes round and round. What shape is it?', '바퀴를 봐요. 빙글빙글 돌아요. 무슨 모양이에요?', 'Circle', CIRCLE, '🛞', '⚪'),
+  Q('shape', 'Look at the roof of the house. What shape is it?', '집 지붕을 봐요. 무슨 모양이에요?', 'Triangle', TRI, '🏠', '🔺'),
+  Q('shape', 'It is in the night sky. It looks like a banana. What is it?', '밤하늘에 있어요. 바나나처럼 생겼어요. 뭐예요?', 'Moon', ['moon'], '🌃❓', '🌙'),
 
-  /* ---------------- 🔄 반대말 ---------------- */
-  { t: 'opp', q: '코끼리는 커요. 개미는?', a: '작아요', k: ['작'], p: '🐘 🐜', e: '🐜' },
-  { t: 'opp', q: '불은 뜨거워요. 얼음은?', a: '차가워요', k: ['차가', '차갑', '차거', '추워', '시원'], p: '🔥 🧊', e: '🧊' },
-  { t: 'opp', q: '하늘은 위에 있어요. 땅은?', a: '아래', k: ['아래', '밑'], p: '☁️ ⬇️', e: '⬇️' },
-  { t: 'opp', q: '해가 뜨면 낮이에요. 달이 뜨면?', a: '밤', k: ['밤'], p: '☀️ 🌙', e: '🌙' },
-  { t: 'opp', q: '기린 목은 길어요. 토끼 꼬리는?', a: '짧아요', k: ['짧', '짤'], p: '🦒 🐰', e: '🐰' },
-  { t: 'opp', q: '토끼는 빨라요. 거북이는?', a: '느려요', k: ['느려', '느리', '느릿'], p: '🐰 🐢', e: '🐢' },
-  { t: 'opp', q: '기분이 좋으면 웃어요. 슬프면?', a: '울어요', k: ['울'], p: '😄 😢', e: '😢' },
-  { t: 'opp', q: '문을 열어요. 반대로 하면?', a: '닫아요', k: ['닫', '다다', '닫혀'], p: '🚪', e: '🚪' },
-  { t: 'opp', q: '코끼리는 무거워요. 깃털은?', a: '가벼워요', k: ['가벼', '가볍'], p: '🐘 🪶', e: '🪶' },
-  { t: 'opp', q: '얼굴은 앞에 있어요. 등은?', a: '뒤', k: ['뒤'], p: '🙂 ↩️', e: '↩️' },
-  { t: 'opp', q: '산은 높아요. 땅에 있는 웅덩이는?', a: '낮아요', k: ['낮', '나자', '나쟈'], p: '⛰️ 💧', e: '💧' },
-  { t: 'opp', q: '목욕하면 깨끗해요. 진흙 놀이를 하면?', a: '더러워요', k: ['더러', '더럽', '지저분', '더러워'], p: '🛁 🟤', e: '🟤' },
-  { t: 'opp', q: '여름은 더워요. 겨울은?', a: '추워요', k: ['추워', '춥', '추운', '차가'], p: '☀️ ❄️', e: '❄️' },
-  { t: 'opp', q: '불을 켜면 밝아요. 불을 끄면?', a: '어두워요', k: ['어두', '어둡', '깜깜', '캄캄'], p: '💡 🌑', e: '🌑' },
-  { t: 'opp', q: '사탕은 달아요. 레몬은?', a: '셔요', k: ['셔', '시어', '시큼', '새콤', '셔요', '시다'], p: '🍬 🍋', e: '🍋' },
+  /* ---------------- 🔄 Opposites ---------------- */
+  Q('opp', 'An elephant is big. An ant is…?', '코끼리는 커요. 개미는…?', 'Small', ['small', 'little', 'tiny'], '🐘 🐜', '🐜'),
+  Q('opp', 'Fire is hot. Ice is…?', '불은 뜨거워요. 얼음은…?', 'Cold', ['cold', 'cool', 'code'], '🔥 🧊', '🧊'),
+  Q('opp', 'The sky is up. The ground is…?', '하늘은 위예요. 땅은…?', 'Down', ['down'], '☁️ ⬇️', '⬇️'),
+  Q('opp', 'The sun is out. It is day. The moon is out. It is…?', '해가 떴어요. 낮이에요. 달이 떴어요. 이제…?', 'Night', ['night', 'nighttime', 'knight'], '☀️ 🌙', '🌙'),
+  Q('opp', 'A giraffe\'s neck is long. A bunny\'s tail is…?', '기린 목은 길어요. 토끼 꼬리는…?', 'Short', ['short'], '🦒 🐰', '🐰'),
+  Q('opp', 'A rabbit is fast. A turtle is…?', '토끼는 빨라요. 거북이는…?', 'Slow', ['slow'], '🐰 🐢', '🐢'),
+  Q('opp', 'I am happy. I smile. Now I cry. I am…?', '기뻐서 웃어요. 이제 울어요. 나는…?', 'Sad', ['sad'], '😄 😢', '😢'),
+  Q('opp', 'Open the door. Now… close it! Open and…?', '문을 열어요. 이제 닫아요! 열고 그리고…?', 'Close', ['close', 'closed', 'shut', 'clothes'], '🚪', '🚪'),
+  Q('opp', 'An elephant is heavy. A feather is…?', '코끼리는 무거워요. 깃털은…?', 'Light', ['light', 'lite'], '🐘 🪶', '🪶'),
+  Q('opp', 'The light is on. Click! Now the light is…?', '불이 켜졌어요. 딸깍! 이제 불이…?', 'Off', ['off'], '💡 🌑', '🌑'),
+  Q('opp', 'The bath is done. I am clean. I play in the mud. I am…?', '목욕해서 깨끗해요. 진흙 놀이를 했어요. 나는…?', 'Dirty', ['dirty', 'messy'], '🛁 🟤', '🟤'),
+  Q('opp', 'Summer is hot. Winter is…?', '여름은 더워요. 겨울은…?', 'Cold', ['cold', 'code'], '☀️ ❄️', '❄️'),
+  Q('opp', 'Candy is sweet. A lemon is…?', '사탕은 달아요. 레몬은…?', 'Sour', ['sour'], '🍬 🍋', '🍋'),
+  Q('opp', 'A bird is in the cage. Now it flies… in or out?', '새가 새장 안에 있어요. 이제 날아가요… 안이에요, 밖이에요?', 'Out', ['out'], '🐦 🪺', '🕊️'),
+  Q('opp', 'The cup is full. I drink it all. Now it is…?', '컵이 가득해요. 다 마셨어요. 이제…?', 'Empty', ['empty'], '🥛 🫙', '🫙'),
 
-  /* ---------------- 👀 우리 몸 ---------------- */
-  { t: 'body', q: '꽃 냄새를 킁킁 맡는 곳은 어디예요?', a: '코', k: ['코'], p: '🌹❓', e: '👃' },
-  { t: 'body', q: '노래 소리를 듣는 곳은 어디예요?', a: '귀', k: ['귀'], p: '🎵❓', e: '👂' },
-  { t: 'body', q: '예쁜 그림을 보는 곳은 어디예요?', a: '눈', k: ['눈'], p: '🖼️❓', e: '👀' },
-  { t: 'body', q: '냠냠 밥을 먹는 곳은 어디예요?', a: '입', k: ['입'], p: '🍚❓', e: '👄' },
-  { t: 'body', q: '짝짝짝! 박수를 칠 때 쓰는 곳은?', a: '손', k: ['손'], p: '👏❓', e: '🙌' },
-  { t: 'body', q: '양말은 어디에 신어요?', a: '발', k: ['발'], p: '🧦❓', e: '🦶' },
-  { t: 'body', q: '모자는 어디에 써요?', a: '머리', k: ['머리'], p: '👒❓', e: '👧' },
-  { t: 'body', q: '장갑은 어디에 껴요?', a: '손', k: ['손'], p: '🧤❓', e: '✋' },
-  { t: 'body', q: '밥 먹고 나서 칫솔로 닦는 것은?', a: '이', k: ['이', '이빨', '치아', '양치'], p: '🪥❓', e: '🦷' },
-  { t: 'body', q: '배가 고프면 꼬르륵 소리가 나는 곳은?', a: '배', k: ['배'], p: '🔊❓', e: '🤰' },
-  { t: 'body', q: '반지는 어디에 껴요?', a: '손가락', k: ['손가락', '손'], p: '💍❓', e: '☝️' },
-  { t: 'body', q: '목걸이는 어디에 걸어요?', a: '목', k: ['목'], p: '📿❓', e: '🧣' },
-  { t: 'body', q: '뛰고 달릴 때 쓰는 곳은?', a: '다리', k: ['다리', '발'], p: '🏃‍♀️❓', e: '🦵' },
-  { t: 'body', q: '라푼젤처럼 길게 기를 수 있는 것은?', a: '머리카락', k: ['머리카락', '머리', '머리털'], p: '💇‍♀️❓', e: '👱‍♀️' },
-  { t: 'body', q: '슬플 때 눈물이 나오는 곳은?', a: '눈', k: ['눈'], p: '😢❓', e: '👀' },
+  /* ---------------- 👀 My Body ---------------- */
+  Q('body', 'I smell the flowers with my…?', '꽃 냄새를 맡아요. 무엇으로요?', 'Nose', ['nose', 'knows'], '🌹❓', '👃'),
+  Q('body', 'I hear music with my…?', '음악을 들어요. 무엇으로요?', 'Ears', ['ear', 'ears'], '🎵❓', '👂'),
+  Q('body', 'I see pictures with my…?', '그림을 봐요. 무엇으로요?', 'Eyes', ['eye', 'eyes'], '🖼️❓', '👀'),
+  Q('body', 'I eat food with my…?', '음식을 먹어요. 무엇으로요?', 'Mouth', ['mouth'], '🍚❓', '👄'),
+  Q('body', 'Clap, clap, clap! I clap my…?', '짝짝짝! 무엇으로 박수를 쳐요?', 'Hands', ['hand', 'hands'], '👏❓', '🙌'),
+  Q('body', 'I put my socks on my…?', '양말을 신어요. 어디에요?', 'Feet', ['foot', 'feet'], '🧦❓', '🦶'),
+  Q('body', 'I put my hat on my…?', '모자를 써요. 어디에요?', 'Head', ['head'], '👒❓', '👧'),
+  Q('body', 'I put my gloves on my…?', '장갑을 껴요. 어디에요?', 'Hands', ['hand', 'hands'], '🧤❓', '✋'),
+  Q('body', 'I brush my… every morning. They are white.', '아침마다 닦아요. 하얘요. 뭐예요?', 'Teeth', ['teeth', 'tooth'], '🪥❓', '🦷'),
+  Q('body', 'I am hungry. Grrr! I hear my…?', '배고파요. 꼬르륵! 어디서 소리가 나요?', 'Tummy', ['tummy', 'stomach', 'belly'], '🔊❓', '🤰'),
+  Q('body', 'I put a ring on my…?', '반지를 껴요. 어디에요?', 'Finger', ['finger', 'fingers'], '💍❓', '☝️'),
+  Q('body', 'I run and jump with my…?', '달리고 뛰어요. 무엇으로요?', 'Legs', ['leg', 'legs', 'feet', 'foot'], '🏃‍♀️❓', '🦵'),
+  Q('body', 'Rapunzel has long, long…?', '라푼젤은 아주 긴 무엇이 있어요?', 'Hair', ['hair'], '💇‍♀️❓', '👱‍♀️'),
+  Q('body', 'I am sad. Tears come from my…?', '슬퍼요. 눈물이 어디서 나와요?', 'Eyes', ['eye', 'eyes'], '😢❓', '👀'),
+  Q('body', 'Nod, nod! I nod my…?', '끄덕끄덕! 무엇을 끄덕여요?', 'Head', ['head'], '🙆‍♀️❓', '👧'),
 
-  /* ---------------- 🚗 탈것 ---------------- */
-  { t: 'ride', q: '날개가 있고 하늘을 날아가는 탈것은?', a: '비행기', k: ['비행기'], p: '☁️❓', e: '✈️' },
-  { t: 'ride', q: '물 위에 둥둥 떠서 가는 탈것은?', a: '배', k: ['배', '보트', '요트', '여객선'], p: '🌊❓', e: '⛵' },
-  { t: 'ride', q: '칙칙폭폭! 기찻길을 달리는 것은?', a: '기차', k: ['기차', '열차', '케이티엑스', 'ktx'], p: '🛤️❓', e: '🚂' },
-  { t: 'ride', q: '삐뽀삐뽀! 아픈 사람을 태우는 차는?', a: '구급차', k: ['구급차', '앰뷸런스', '엠뷸런스', '응급차'], p: '🏥❓', e: '🚑' },
-  { t: 'ride', q: '앵앵! 불을 끄러 가는 차는?', a: '소방차', k: ['소방차', '불자동차'], p: '🔥❓', e: '🚒' },
-  { t: 'ride', q: '도둑을 잡으러 가는 차는?', a: '경찰차', k: ['경찰차', '경찰'], p: '👮❓', e: '🚓' },
-  { t: 'ride', q: '발로 페달을 굴려서 타는 것은?', a: '자전거', k: ['자전거', '세발자전거'], p: '🦶❓', e: '🚲' },
-  { t: 'ride', q: '땅속 굴로 다니는 기차는?', a: '지하철', k: ['지하철', '전철'], p: '🕳️❓', e: '🚇' },
-  { t: 'ride', q: '어린이집 친구들을 많이 태우는 노란 차는?', a: '버스', k: ['버스'], p: '🧒🧒❓', e: '🚌' },
-  { t: 'ride', q: '흙을 푹푹 파는 공사장 차는?', a: '포클레인', k: ['포클레인', '포크레인', '굴착기', '굴삭기', '포크래인'], p: '🚧❓', e: '🚜' },
-  { t: 'ride', q: '슝~ 우주로 날아가는 것은?', a: '로켓', k: ['로켓', '로케트', '우주선'], p: '🌌❓', e: '🚀' },
-  { t: 'ride', q: '머리 위 날개가 빙글빙글 도는 탈것은?', a: '헬리콥터', k: ['헬리콥터', '헬기', '헬리곱터'], p: '🌀❓', e: '🚁' },
-  { t: 'ride', q: '바퀴가 두 개, 부릉부릉 빠르게 달리는 것은?', a: '오토바이', k: ['오토바이', '바이크'], p: '⚡❓', e: '🏍️' },
-  { t: 'ride', q: '택배 상자를 잔뜩 싣고 다니는 큰 차는?', a: '트럭', k: ['트럭', '택배차', '화물차'], p: '📦❓', e: '🚚' },
-  { t: 'ride', q: '손을 번쩍 들면 멈춰서 태워 주는 차는?', a: '택시', k: ['택시'], p: '🙋‍♀️❓', e: '🚕' },
+  /* ---------------- 🚗 Vehicles ---------------- */
+  Q('ride', 'It has wings. It flies in the sky. What is it?', '날개가 있어요. 하늘을 날아요. 뭐예요?', 'Airplane', ['airplane', 'plane', 'aeroplane', 'airplanes'], '☁️❓', '✈️'),
+  Q('ride', 'It goes on the water. What is it?', '물 위로 가요. 뭐예요?', 'Boat', ['boat', 'ship'], '🌊❓', '⛵'),
+  Q('ride', 'Choo choo! It goes on tracks. What is it?', '칙칙폭폭! 기찻길로 가요. 뭐예요?', 'Train', ['train'], '🛤️❓', '🚂'),
+  Q('ride', 'Wee-woo! It takes sick people to the hospital. What is it?', '삐뽀삐뽀! 아픈 사람을 병원에 데려가요. 뭐예요?', 'Ambulance', ['ambulance'], '🏥❓', '🚑'),
+  Q('ride', 'It is red. It helps put out fires. What is it?', '빨개요. 불을 꺼요. 뭐예요?', 'Fire truck', ['fire truck', 'firetruck', 'fire engine', 'fire'], '🔥❓', '🚒'),
+  Q('ride', 'The police drive it. What is it?', '경찰관이 운전해요. 뭐예요?', 'Police car', ['police'], '👮❓', '🚓'),
+  Q('ride', 'It has two wheels. I push the pedals. What is it?', '바퀴가 두 개예요. 페달을 밟아요. 뭐예요?', 'Bike', ['bike', 'bicycle'], '🦶❓', '🚲'),
+  Q('ride', 'It is big and yellow. It takes kids to school. What is it?', '크고 노래요. 아이들을 학교에 데려다줘요. 뭐예요?', 'Bus', ['bus', 'school bus'], '🧒🧒❓', '🚌'),
+  Q('ride', 'It goes up, up to the moon. Whoosh! What is it?', '달까지 높이높이 슝! 뭐예요?', 'Rocket', ['rocket', 'spaceship'], '🌌❓', '🚀'),
+  Q('ride', 'It flies. It goes chop chop chop. What is it?', '날아요. 두두두두 소리가 나요. 뭐예요?', 'Helicopter', ['helicopter'], '🌀❓', '🚁'),
+  Q('ride', 'It is a big car. It carries many boxes. What is it?', '큰 차예요. 상자를 많이 실어요. 뭐예요?', 'Truck', ['truck', 'trucks'], '📦❓', '🚚'),
+  Q('ride', 'It is yellow. I wave my hand. It stops for me. What is it?', '노래요. 손을 흔들면 멈춰 줘요. 뭐예요?', 'Taxi', ['taxi', 'cab'], '🙋‍♀️❓', '🚕'),
+  Q('ride', 'Beep beep! Mommy drives it. It has four wheels. What is it?', '빵빵! 엄마가 운전해요. 바퀴가 네 개예요. 뭐예요?', 'Car', ['car', 'cars'], '🛣️❓', '🚗'),
+  Q('ride', 'It goes under the ground. Many people ride it. What is it?', '땅 밑으로 다녀요. 사람이 많이 타요. 뭐예요?', 'Subway', ['subway', 'train', 'metro'], '🕳️❓', '🚇'),
+  Q('ride', 'It works on the farm. It is green. What is it?', '농장에서 일해요. 초록색이에요. 뭐예요?', 'Tractor', ['tractor'], '🌾❓', '🚜'),
 
-  /* ---------------- 🌈 날씨·계절 ---------------- */
-  { t: 'sky', q: '하늘에서 물방울이 똑똑 떨어지면 뭐가 오는 거예요?', a: '비', k: ['비', '소나기'], p: '☁️💧', e: '🌧️' },
-  { t: 'sky', q: '하얗고 차가운 것이 펑펑 내리면 뭐가 오는 거예요?', a: '눈', k: ['눈'], p: '☁️❄️', e: '🌨️' },
-  { t: 'sky', q: '비가 올 때 머리 위에 쓰는 것은?', a: '우산', k: ['우산', '우비'], p: '🌧️❓', e: '☂️' },
-  { t: 'sky', q: '낮에 하늘에서 환하고 따뜻하게 빛나는 것은?', a: '해', k: ['해', '태양', '햇님', '해님'], p: '🏙️❓', e: '☀️' },
-  { t: 'sky', q: '비가 그치면 하늘에 생기는 일곱 색깔 다리는?', a: '무지개', k: ['무지개'], p: '🌦️❓', e: '🌈' },
-  { t: 'sky', q: '눈을 굴리고 굴려서 만드는 친구는?', a: '눈사람', k: ['눈사람'], p: '❄️❓', e: '⛄' },
-  { t: 'sky', q: '아주 더워서 바다에 수영하러 가는 계절은?', a: '여름', k: ['여름'], p: '🏖️❓', e: '☀️' },
-  { t: 'sky', q: '아주 추워서 눈이 오는 계절은?', a: '겨울', k: ['겨울'], p: '🧣❓', e: '❄️' },
-  { t: 'sky', q: '따뜻해지고 꽃이 활짝 피는 계절은?', a: '봄', k: ['봄'], p: '🌷❓', e: '🌸' },
-  { t: 'sky', q: '나뭇잎이 빨갛고 노랗게 물드는 계절은?', a: '가을', k: ['가을'], p: '🍂❓', e: '🍁' },
-  { t: 'sky', q: '우르르 쾅쾅! 하늘에서 나는 큰 소리는?', a: '천둥', k: ['천둥', '번개'], p: '⛈️❓', e: '⚡' },
-  { t: 'sky', q: '추운 날 손이 시리지 않게 끼는 것은?', a: '장갑', k: ['장갑'], p: '❄️❓', e: '🧤' },
-  { t: 'sky', q: '비 오는 날 물웅덩이에서 신는 긴 신발은?', a: '장화', k: ['장화'], p: '💧❓', e: '🥾' },
-  { t: 'sky', q: '밤하늘에 떠서 환하게 비추는 것은?', a: '달', k: ['달', '달님'], p: '🌃❓', e: '🌕' },
-  { t: 'sky', q: '바람 부는 날, 실을 잡고 하늘 높이 날리는 것은?', a: '연', k: ['연', '연날리기', '연날리'], p: '🌬️❓', e: '🪁' },
+  /* ---------------- 🌈 Weather ---------------- */
+  Q('sky', 'Drip, drop! Water falls from the sky. What is it?', '똑똑! 하늘에서 물이 떨어져요. 뭐예요?', 'Rain', ['rain', 'raining', 'rainy'], '☁️💧', '🌧️'),
+  Q('sky', 'It is white and cold. It falls in winter. What is it?', '하얗고 차가워요. 겨울에 내려요. 뭐예요?', 'Snow', ['snow', 'snowing', 'snowy'], '☁️❄️', '🌨️'),
+  Q('sky', 'It is raining. I open my…?', '비가 와요. 무엇을 펴요?', 'Umbrella', ['umbrella'], '🌧️❓', '☂️'),
+  Q('sky', 'It is hot and bright. It is in the sky in the day. What is it?', '뜨겁고 밝아요. 낮에 하늘에 있어요. 뭐예요?', 'Sun', ['sun', 'son', 'sunny'], '🏙️❓', '☀️'),
+  Q('sky', 'It has many colors. It comes after the rain. What is it?', '색깔이 많아요. 비가 그치면 나와요. 뭐예요?', 'Rainbow', ['rainbow'], '🌦️❓', '🌈'),
+  Q('sky', 'I make it with snow. It has a carrot nose. What is it?', '눈으로 만들어요. 당근 코가 있어요. 뭐예요?', 'Snowman', ['snowman', 'snow man'], '❄️❓', '⛄'),
+  Q('sky', 'It is very hot. We go to the beach. What season is it?', '아주 더워요. 바다에 가요. 무슨 계절이에요?', 'Summer', ['summer'], '🏖️❓', '☀️'),
+  Q('sky', 'It is very cold. It snows. What season is it?', '아주 추워요. 눈이 와요. 무슨 계절이에요?', 'Winter', ['winter'], '🧣❓', '❄️'),
+  Q('sky', 'It is warm. Flowers bloom. What season is it?', '따뜻해요. 꽃이 펴요. 무슨 계절이에요?', 'Spring', ['spring'], '🌷❓', '🌸'),
+  Q('sky', 'The leaves turn red and yellow. They fall down. What season is it?', '나뭇잎이 빨갛고 노랗게 변해요. 떨어져요. 무슨 계절이에요?', 'Fall', ['fall', 'autumn'], '🍂❓', '🍁'),
+  Q('sky', 'Whoosh! It moves the trees. I cannot see it. What is it?', '휘잉! 나무를 흔들어요. 눈에 안 보여요. 뭐예요?', 'Wind', ['wind', 'windy'], '🌳❓', '🌬️'),
+  Q('sky', 'It is cold. I put on my… on my hands.', '추워요. 손에 무엇을 껴요?', 'Gloves', ['glove', 'gloves', 'mittens', 'mitten'], '❄️❓', '🧤'),
+  Q('sky', 'It is raining. I jump in puddles with my…?', '비가 와요. 웅덩이에서 첨벙! 무엇을 신어요?', 'Boots', ['boot', 'boots', 'rain boots'], '💧❓', '🥾'),
+  Q('sky', 'It is in the sky at night. It shines. What is it?', '밤하늘에 있어요. 환하게 빛나요. 뭐예요?', 'Moon', ['moon', 'star', 'stars'], '🌃❓', '🌕'),
+  Q('sky', 'It is gray and white. It floats in the sky. What is it?', '회색이고 하얘요. 하늘에 둥둥 떠요. 뭐예요?', 'Cloud', ['cloud', 'clouds', 'cloudy'], '🏞️❓', '☁️'),
 
-  /* ---------------- 🏠 생활 ---------------- */
-  { t: 'life', q: '이를 닦을 때 쓰는 것은?', a: '칫솔', k: ['칫솔', '치약', '치솔'], p: '🦷❓', e: '🪥' },
-  { t: 'life', q: '밤에 쿨쿨 잠을 자는 곳은?', a: '침대', k: ['침대', '이불', '방'], p: '😴❓', e: '🛏️' },
-  { t: 'life', q: '손 씻을 때 쓰는, 거품이 뽀글뽀글 나는 것은?', a: '비누', k: ['비누', '핸드워시', '물비누'], p: '🫧❓', e: '🧼' },
-  { t: 'life', q: '선물을 받으면 뭐라고 말해요?', a: '고맙습니다', k: ['고마', '고맙', '감사'], p: '🎁❓', e: '🙇‍♀️' },
-  { t: 'life', q: '친구를 아프게 했으면 뭐라고 말해요?', a: '미안해', k: ['미안', '죄송'], p: '🤕❓', e: '🙏' },
-  { t: 'life', q: '아침에 친구를 만나면 하는 인사는?', a: '안녕', k: ['안녕'], p: '🧒❓', e: '👋' },
-  { t: 'life', q: '빨간불이 켜지면 길을 건너요? 멈춰요?', a: '멈춰요', k: ['멈춰', '멈추', '멈', '기다', '서요', '정지', '스톱', '안건너', '안 건너'], p: '🚦', e: '✋' },
-  { t: 'life', q: '몇 시인지 알려 주는 것은?', a: '시계', k: ['시계'], p: '⏳❓', e: '⏰' },
-  { t: 'life', q: '종이를 싹둑싹둑 자르는 것은?', a: '가위', k: ['가위'], p: '📄❓', e: '✂️' },
-  { t: 'life', q: '헝클어진 머리를 예쁘게 빗는 것은?', a: '빗', k: ['빗', '머리빗', '브러시'], p: '💇‍♀️❓', e: '🪮' },
-  { t: 'life', q: '신발을 신기 전에 발에 먼저 신는 것은?', a: '양말', k: ['양말'], p: '👟❓', e: '🧦' },
-  { t: 'life', q: '아플 때 의사 선생님을 만나러 가는 곳은?', a: '병원', k: ['병원', '소아과'], p: '🤒❓', e: '🏥' },
-  { t: 'life', q: '그림을 알록달록 색칠하는 것은?', a: '크레파스', k: ['크레파스', '크레용', '색연필', '물감', '사인펜', '연필'], p: '🖼️❓', e: '🖍️' },
-  { t: 'life', q: '목욕할 때 몸을 닦는 폭신한 것은?', a: '수건', k: ['수건', '타월', '타올'], p: '🛁❓', e: '🧺' },
-  { t: 'life', q: '밥 먹을 때 숟가락이랑 같이 쓰는 것은?', a: '젓가락', k: ['젓가락', '포크', '젖가락'], p: '🥄❓', e: '🥢' },
+  /* ---------------- 🏠 Every Day ---------------- */
+  Q('life', 'I brush my teeth with a…?', '이를 닦아요. 무엇으로요?', 'Toothbrush', ['toothbrush', 'brush', 'toothpaste'], '🦷❓', '🪥'),
+  Q('life', 'I sleep in my… at night.', '밤에 여기서 자요. 뭐예요?', 'Bed', ['bed', 'bad'], '😴❓', '🛏️'),
+  Q('life', 'I wash my hands with water and…?', '물이랑 무엇으로 손을 씻어요?', 'Soap', ['soap', 'soup'], '🫧❓', '🧼'),
+  Q('life', 'I get a present. I say "Thank…"?', '선물을 받았어요. "Thank…" 다음은?', 'You', ['you', 'thank you', 'thanks'], '🎁❓', '🙇‍♀️'),
+  Q('life', 'Oops! I hurt my friend. I say "I am…"?', '앗! 친구를 아프게 했어요. "I am…" 다음은?', 'Sorry', ['sorry'], '🤕❓', '🙏'),
+  Q('life', 'I see my friend. I wave and say…?', '친구를 만났어요. 손을 흔들며 뭐라고 해요?', 'Hello', ['hello', 'hi', 'hey'], '🧒❓', '👋'),
+  Q('life', 'The light is red. Do I go or stop?', '빨간불이에요. 가요, 멈춰요?', 'Stop', ['stop'], '🚦', '✋'),
+  Q('life', 'It tells the time. Tick tock! What is it?', '시간을 알려 줘요. 째깍째깍! 뭐예요?', 'Clock', ['clock', 'watch'], '⏳❓', '⏰'),
+  Q('life', 'Snip snip! It cuts paper. What is it?', '싹둑싹둑! 종이를 잘라요. 뭐예요?', 'Scissors', ['scissors', 'scissor'], '📄❓', '✂️'),
+  Q('life', 'I put them on my feet before my shoes. What are they?', '신발 신기 전에 발에 신어요. 뭐예요?', 'Socks', ['sock', 'socks'], '👟❓', '🧦'),
+  Q('life', 'I am sick. I go see the doctor at the…?', '아파요. 의사 선생님을 보러 어디에 가요?', 'Hospital', ['hospital', 'doctor'], '🤒❓', '🏥'),
+  Q('life', 'I draw and color with a…?', '그림을 그리고 색칠해요. 무엇으로요?', 'Crayon', ['crayon', 'crayons', 'pencil', 'pen', 'marker'], '🖼️❓', '🖍️'),
+  Q('life', 'I read it. It has pictures and stories. What is it?', '읽어요. 그림과 이야기가 있어요. 뭐예요?', 'Book', ['book', 'books'], '📖❓', '📚'),
+  Q('life', 'I eat soup with a…?', '수프를 먹어요. 무엇으로요?', 'Spoon', ['spoon'], '🥣❓', '🥄'),
+  Q('life', 'It is time for bed. I say "Good…"?', '잘 시간이에요. "Good…" 다음은?', 'Night', ['night', 'goodnight', 'knight'], '🌙❓', '😴'),
 
-  /* ---------------- 👑 공주·동화 ---------------- */
-  { t: 'tale', q: '신데렐라가 계단에서 잃어버린 것은?', a: '유리구두', k: ['구두', '신발', '유리'], p: '👸🕛❓', e: '👠' },
-  { t: 'tale', q: '백설공주가 한 입 먹고 잠든 과일은?', a: '사과', k: ['사과', '독사과'], p: '👸😴❓', e: '🍎' },
-  { t: 'tale', q: '인어공주는 어디에 살아요?', a: '바다', k: ['바다', '물', '바닷속', '바다속'], p: '🧜‍♀️❓', e: '🌊' },
-  { t: 'tale', q: '라푼젤은 무엇이 아주 아주 길어요?', a: '머리카락', k: ['머리카락', '머리', '머리털'], p: '👸🗼❓', e: '👱‍♀️' },
-  { t: 'tale', q: '공주님이 머리에 쓰는 반짝반짝한 것은?', a: '왕관', k: ['왕관', '티아라', '관'], p: '👸✨❓', e: '👑' },
-  { t: 'tale', q: '공주님과 왕자님이 사는 커다란 집은?', a: '성', k: ['성', '궁전', '궁', '캐슬'], p: '👸🤴❓', e: '🏰' },
-  { t: 'tale', q: '신데렐라의 호박은 무엇으로 변했어요?', a: '마차', k: ['마차'], p: '🎃✨❓', e: '🐴' },
-  { t: 'tale', q: '백설공주랑 같이 사는 일곱 명의 친구는?', a: '난쟁이', k: ['난쟁이', '난장이', '일곱난쟁이'], p: '7️⃣❓', e: '⛏️' },
-  { t: 'tale', q: '잠자는 숲속의 공주를 깨운 사람은?', a: '왕자님', k: ['왕자'], p: '👸😴❓', e: '🤴' },
-  { t: 'tale', q: '눈의 여왕이 손으로 만드는 차가운 것은?', a: '얼음', k: ['얼음', '눈'], p: '👸❄️❓', e: '🧊' },
-  { t: 'tale', q: '요정 할머니가 휘휘 흔드는 마법 막대는?', a: '요술봉', k: ['요술봉', '마법봉', '지팡이', '요술', '마술봉'], p: '🧚‍♀️❓', e: '🪄' },
-  { t: 'tale', q: '아기 돼지 삼 형제는 모두 몇 마리예요?', a: '세 마리', k: N3, p: '🐷❓', e: '🐷🐷🐷' },
-  { t: 'tale', q: '빨간 모자가 숲에서 만난 무서운 동물은?', a: '늑대', k: ['늑대'], p: '👧🌲❓', e: '🐺' },
-  { t: 'tale', q: '토끼와 거북이가 달리기를 했어요. 누가 이겼어요?', a: '거북이', k: ['거북'], p: '🐰🏁🐢', e: '🐢' },
-  { t: 'tale', q: '여름 내내 열심히 일해서 겨울 먹이를 모은 곤충은?', a: '개미', k: ['개미'], p: '☀️🌾❓', e: '🐜' }
+  /* ---------------- 👑 Fairy Tales ---------------- */
+  Q('tale', 'Cinderella lost one glass…?', '신데렐라가 유리 무엇을 잃어버렸어요?', 'Shoe', ['shoe', 'shoes', 'slipper', 'slippers'], '👸🕛❓', '👠'),
+  Q('tale', 'Snow White ate a red fruit. Then she fell asleep. What fruit?', '백설공주가 빨간 과일을 먹고 잠들었어요. 무슨 과일이에요?', 'Apple', ['apple'], '👸😴❓', '🍎'),
+  Q('tale', 'The little mermaid lives in the…?', '인어공주는 어디에 살아요?', 'Sea', ['sea', 'ocean', 'water', 'see'], '🧜‍♀️❓', '🌊'),
+  Q('tale', 'A princess wears it on her head. It is shiny. What is it?', '공주님이 머리에 써요. 반짝반짝해요. 뭐예요?', 'Crown', ['crown', 'tiara'], '👸✨❓', '👑'),
+  Q('tale', 'The princess and the prince live in a big…?', '공주님과 왕자님이 큰 무엇에 살아요?', 'Castle', ['castle', 'palace'], '👸🤴❓', '🏰'),
+  Q('tale', 'He is the son of the king. He dances with the princess. He is a…?', '왕의 아들이에요. 공주님과 춤을 춰요. 누구예요?', 'Prince', ['prince'], '👸💃❓', '🤴'),
+  Q('tale', 'Cinderella\'s pumpkin turns into a…?', '신데렐라의 호박이 무엇으로 변했어요?', 'Carriage', ['carriage', 'coach'], '🎃✨❓', '🐴'),
+  Q('tale', 'The fairy waves it. Bibbidi-bobbidi! What is it?', '요정이 흔들어요. 얍! 뭐예요?', 'Wand', ['wand', 'magic wand', 'stick'], '🧚‍♀️❓', '🪄'),
+  Q('tale', 'The snow queen makes it. It is cold and hard. What is it?', '눈의 여왕이 만들어요. 차갑고 딱딱해요. 뭐예요?', 'Ice', ['ice', 'snow'], '👸❄️❓', '🧊'),
+  Q('tale', 'Three little pigs. How many pigs?', '아기 돼지 삼 형제. 돼지가 몇 마리예요?', 'Three', N3, '🐷❓', '🐷🐷🐷'),
+  Q('tale', 'Little Red Riding Hood meets a big bad…?', '빨간 모자가 숲에서 무서운 누구를 만났어요?', 'Wolf', ['wolf', 'wolves'], '👧🌲❓', '🐺'),
+  Q('tale', 'The rabbit and the turtle have a race. Who wins?', '토끼와 거북이가 달리기를 해요. 누가 이겨요?', 'Turtle', ['turtle', 'tortoise'], '🐰🏁🐢', '🐢'),
+  Q('tale', 'Goldilocks meets three…?', '골디락스가 세 마리 누구를 만났어요?', 'Bears', ['bear', 'bears'], '👱‍♀️🏠❓', '🐻'),
+  Q('tale', 'Snow White has seven little friends. They are…?', '백설공주의 일곱 친구는 누구예요?', 'Dwarfs', ['dwarf', 'dwarfs', 'dwarves'], '7️⃣❓', '⛏️'),
+  Q('tale', 'A frog gets a kiss. He turns into a…?', '개구리가 뽀뽀를 받아요. 무엇으로 변해요?', 'Prince', ['prince'], '🐸💋❓', '🤴')
 ];
 
 /* 문항마다 고유 ID 붙이기 (주제-순번) */
