@@ -1,0 +1,97 @@
+/* Princess Talk — 🌟 오늘의 퀴즈
+   ../talk/talk.css(같은 파스텔 동화 테마) 위에 퀴즈 화면 요소만 더합니다. */
+
+.mode-tabs{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.mode-tab{ font-size:12.5px; padding:9px 4px; }
+
+.brand h1{ font-family:"Gowun Dodum", "Baloo 2", sans-serif; font-weight:800; }
+.is-hidden{ display:none !important; }
+
+/* ---------- 이번 주 출석 도장 ---------- */
+.week-card{
+  background:rgba(255,255,255,.78); border:2px solid #fff; border-radius:22px;
+  padding:10px 10px 8px; box-shadow:var(--shadow-soft);
+  display:flex; flex-direction:column; gap:6px;
+}
+.week-stamps{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px; }
+.stamp{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:6px 0 4px; border-radius:14px; background:#f7f1ff;
+}
+.stamp-mark{ font-size:20px; line-height:1.1; color:#cdbde6; }
+.stamp-day{ font-size:11px; color:#a18cc0; }
+.stamp.is-done{ background:linear-gradient(135deg,#fff1cf,#ffe0ef); }
+.stamp.is-done .stamp-mark{ animation:pop .4s ease both; }
+.stamp.is-today{ outline:2px solid #ffb2d8; }
+.stamp.is-today .stamp-day{ color:#e0609d; font-weight:700; }
+.streak{ text-align:center; font-size:12.5px; color:#8a6fb0; }
+
+.parent-tip{ text-align:center; font-size:11.5px; color:#a89ac0; line-height:1.4; }
+.parent-tip b{ color:#2fa877; }
+
+/* ---------- 문제 화면 ---------- */
+.topbar-gap{ width:36px; flex:none; }
+
+.pic-card{
+  position:relative; flex:1 1 auto; min-height:170px;
+  border-radius:26px; border:3px solid #fff;
+  background:
+    radial-gradient(400px 260px at 50% 30%, #ffffff 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(160deg, #ffe8f4 0%, #efe6ff 55%, #e5f3ff 100%);
+  box-shadow:var(--shadow-card);
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+}
+.pic-topic{
+  position:absolute; top:10px; left:12px;
+  background:rgba(255,255,255,.9); color:#8a6fb0; font-size:12.5px;
+  padding:5px 10px; border-radius:999px; box-shadow:0 4px 10px rgba(126,82,160,.12);
+}
+.pic{
+  border:0; background:none; cursor:pointer; padding:10px;
+  font-size:clamp(64px, 20vw, 120px); line-height:1.1; letter-spacing:4px;
+  text-align:center; word-break:break-all; max-width:100%;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+.pic.is-pop{ animation:picPop .45s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes picPop{ from{ transform:scale(.5); opacity:0;} to{ transform:scale(1); opacity:1;} }
+
+.answer-card{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:linear-gradient(160deg, #fffae8, #ffecf6); z-index:2;
+  animation:fadeIn .3s ease both;
+}
+.answer-pic{
+  font-size:clamp(70px, 22vw, 130px); line-height:1.1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  animation:picPop .5s cubic-bezier(.2,1.4,.4,1) both;
+}
+.answer-label{ font-size:13px; color:#c39a6a; letter-spacing:1px; }
+.answer-text{ font-size:clamp(30px, 9vw, 44px); font-weight:800; color:#e0609d; }
+
+.q-ko-big{
+  font-size:clamp(20px, 6vw, 27px); line-height:1.32; color:#4a2f75;
+  text-align:center; word-break:keep-all; font-weight:700;
+}
+.q-ko-big.is-speaking{ color:#8d68ff; }
+.q-heard{ font-size:13px; color:#9a86b8; text-align:center; min-height:17px; }
+
+.hint-text{ letter-spacing:6px; font-size:28px !important; }
+
+.answer-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:8px; }
+.btn-reveal{
+  border:2px solid #ffd98a; cursor:pointer; font-family:inherit;
+  background:linear-gradient(135deg,#fff6dc,#ffe9b0); color:#9a6a00;
+  font-size:17px; font-weight:700; border-radius:20px; padding:12px 8px;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  box-shadow:0 8px 18px rgba(224,165,46,.22);
+}
+.btn-reveal:active{ transform:translateY(2px) scale(.99); }
+
+.result-stamp{ font-size:15px; color:#c27a00; font-weight:700; text-align:center; }
+
+@media (max-height: 640px){
+  .pic-card{ min-height:130px; }
+  .pic{ font-size:64px; }
+  .q-ko-big{ font-size:19px; }
+}

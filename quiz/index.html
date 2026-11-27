@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Princess Talk · 오늘의 퀴즈</title>
+<meta name="theme-color" content="#fbe3f3" />
+<meta name="description" content="4살 아이를 위한 쉬운 한국어 단답형 데일리 퀴즈. 색깔·동물·숫자·모양·반대말 등 하루 10문제가 매일 바뀌어요." />
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/icon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../talk/talk.css?v=20261127a" />
+<link rel="stylesheet" href="quiz.css?v=20261127a" />
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true">
+  <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+  <span class="spark s4">✧</span><span class="spark s5">✦</span><span class="spark s6">✧</span>
+</div>
+
+<main id="app">
+
+  <!-- ================= HOME ================= -->
+  <section class="screen is-active" id="screen-home">
+    <div class="home-inner">
+      <nav class="mode-tabs" aria-label="게임 고르기">
+        <a class="mode-tab" href="../">🎨 그림 퀴즈</a>
+        <a class="mode-tab" href="../talk/">💬 영어회화</a>
+        <a class="mode-tab is-on" href="./" aria-current="page">🌟 오늘의 퀴즈</a>
+      </nav>
+
+      <header class="brand">
+        <div class="crown">🌟</div>
+        <h1>오늘의 <span>퀴즈</span></h1>
+        <p class="brand-sub" id="today-date">—</p>
+      </header>
+
+      <p class="home-lead">문제를 듣고 말로 대답해요! <span>쉬운 한 단어 퀴즈 · 하루 10문제</span></p>
+
+      <div class="topic-chips" id="topic-chips" aria-label="오늘 나올 주제"></div>
+
+      <div class="week-card">
+        <div class="week-stamps" id="week-stamps" aria-label="이번 주 출석 도장"></div>
+        <p class="streak" id="streak">—</p>
+      </div>
+
+      <button class="btn btn-primary btn-start" id="btn-start">오늘의 퀴즈 시작 ✨</button>
+      <button class="btn btn-ghost is-hidden" id="btn-bonus-home">🎁 보너스 10문제</button>
+      <p class="pool-info" id="pool-info">—</p>
+
+      <div class="sticker-strip" id="home-stickers" aria-label="모은 스티커">
+        <span class="sticker-label">내 스티커</span>
+        <div class="sticker-list" id="home-sticker-list"></div>
+      </div>
+
+      <p class="parent-tip">👩‍👧 부모님 팁: 문제를 읽어 주고 아이가 말로 대답하면 <b>⭕ 맞았어요</b>를 눌러 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= PLAY ================= -->
+  <section class="screen" id="screen-play">
+    <div class="play-inner">
+      <div class="topbar">
+        <button class="icon-btn" id="btn-quit" aria-label="그만하기">✕</button>
+        <div class="topbar-mid">
+          <div class="progress" id="progress">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="topbar-title" id="play-title">—</div>
+        </div>
+        <span class="topbar-gap" aria-hidden="true"></span>
+      </div>
+
+      <div class="stage">
+        <div class="pic-card">
+          <span class="pic-topic" id="q-topic">—</span>
+          <button class="pic" id="q-pic" aria-label="문제 다시 듣기">❓</button>
+
+          <div class="answer-card is-hidden" id="answer-card" aria-live="polite">
+            <span class="answer-pic" id="answer-pic">—</span>
+            <span class="answer-label">정답</span>
+            <span class="answer-text" id="answer-text">—</span>
+          </div>
+        </div>
+
+        <div class="ask">
+          <p class="q-ko-big" id="q-text">—</p>
+          <p class="q-heard" id="q-heard"></p>
+
+          <div class="ask-tools">
+            <button class="tool" id="btn-hear"><span>🔊</span> 다시 듣기</button>
+            <button class="tool" id="btn-hint"><span>💡</span> 힌트</button>
+            <button class="tool tool-mic" id="btn-mic"><span>🎤</span> 말해보기</button>
+          </div>
+
+          <div class="hint-card is-hidden" id="hint-card">
+            <p class="hint-label">이 글자로 시작해요</p>
+            <p class="hint-text" id="hint-text">—</p>
+          </div>
+
+          <div class="answer-row">
+            <button class="btn-reveal" id="btn-reveal"><span>👀</span> 정답 보기</button>
+            <button class="btn btn-pass" id="btn-pass"><span class="pass-mark">⭕</span> 맞았어요</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="screen" id="screen-result">
+    <div class="result-inner">
+      <div class="result-crown">👑</div>
+      <h2 class="result-title" id="result-title">참 잘했어요!</h2>
+      <p class="result-sub" id="result-sub">—</p>
+      <div class="result-stars" id="result-stars"></div>
+      <p class="result-stamp" id="result-stamp"></p>
+      <div class="result-stickers" id="result-stickers"></div>
+      <button class="btn btn-primary btn-xl" id="btn-again">🔁 다시 풀기</button>
+      <button class="btn btn-ghost" id="btn-bonus">🎁 보너스 10문제</button>
+      <button class="btn btn-ghost" id="btn-home">🏠 처음으로</button>
+    </div>
+  </section>
+
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script src="quiz-data.js?v=20261127a"></script>
+<script src="quiz.js?v=20261127a"></script>
+</body>
+</html>

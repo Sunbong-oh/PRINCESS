@@ -62,14 +62,14 @@ h1,h2,h3,p{ margin:0; }
 
 /* 게임 전환 탭 — 그림 퀴즈 ↔ 일상 영어회화 */
 .mode-tabs{
-  display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:5px;
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px; padding:5px;
   background:rgba(255,255,255,.72); border:2px solid #fff; border-radius:999px;
   box-shadow:var(--shadow-soft);
 }
 .mode-tab{
   display:flex; align-items:center; justify-content:center; gap:4px;
-  text-decoration:none; color:#8a72ad; font-size:13px; line-height:1;
-  padding:9px 6px; border-radius:999px; white-space:nowrap;
+  text-decoration:none; color:#8a72ad; font-size:12.5px; line-height:1;
+  padding:9px 4px; border-radius:999px; white-space:nowrap;
 }
 .mode-tab.is-on{
   background:linear-gradient(135deg, #ffb6da 0%, #c7a9ff 100%);
