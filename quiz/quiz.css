@@ -29,71 +29,79 @@
 .parent-tip{ text-align:center; font-size:11.5px; color:#a89ac0; line-height:1.4; }
 .parent-tip b{ color:#2fa877; }
 
-/* ---------- 문제 화면 ---------- */
-.topbar-gap{ width:36px; flex:none; }
-
-.pic-card{
-  position:relative; flex:1 1 auto; min-height:170px;
-  border-radius:26px; border:3px solid #fff;
-  background:
-    radial-gradient(400px 260px at 50% 30%, #ffffff 0%, rgba(255,255,255,0) 70%),
-    linear-gradient(160deg, #ffe8f4 0%, #efe6ff 55%, #e5f3ff 100%);
-  box-shadow:var(--shadow-card);
-  display:flex; align-items:center; justify-content:center; overflow:hidden;
+/* ---------- 설정 ---------- */
+.set-card{
+  background:rgba(255,255,255,.78); border:2px solid #fff; border-radius:22px;
+  padding:10px 12px; box-shadow:var(--shadow-soft); display:flex; flex-direction:column; gap:8px;
 }
+.set-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.set-label{ font-size:13px; color:#7c679a; white-space:nowrap; }
+.wait-btns{ display:flex; gap:4px; }
+.wait-btn, .mic-toggle{
+  border:2px solid #efe4ff; background:#fff; color:#8a72ad; font-family:inherit;
+  font-size:13px; border-radius:999px; padding:6px 11px; cursor:pointer;
+}
+.wait-btn.is-on, .mic-toggle.is-on{ background:linear-gradient(135deg,#ffc6e0,#d3bcff); color:#5c3d8c; border-color:transparent; font-weight:700; }
+.mic-toggle:disabled{ opacity:.55; }
+
+.parent-tip{ text-align:center; font-size:11.5px; color:#a89ac0; line-height:1.4; }
+.home-lead b{ color:#e0609d; }
+
+/* ---------- 문제 화면 (소리 중심, 글자는 부모님 확인용) ---------- */
+.topbar-gap{ width:36px; flex:none; }
+.clue-card{
+  position:relative; flex:1 1 auto; min-height:220px;
+  border-radius:26px; border:3px solid #fff; padding:12px 14px;
+  background:linear-gradient(160deg, #ffe8f4 0%, #efe6ff 55%, #e5f3ff 100%);
+  box-shadow:var(--shadow-card); overflow:hidden;
+  display:flex; flex-direction:column; gap:10px;
+}
+.clue-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .pic-topic{
-  position:absolute; top:10px; left:12px;
   background:rgba(255,255,255,.9); color:#8a6fb0; font-size:12.5px;
   padding:5px 10px; border-radius:999px; box-shadow:0 4px 10px rgba(126,82,160,.12);
 }
-.pic{
-  border:0; background:none; cursor:pointer; padding:10px;
-  font-size:clamp(64px, 20vw, 120px); line-height:1.1; letter-spacing:4px;
-  text-align:center; word-break:break-all; max-width:100%;
-  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+.clue-step{ font-size:13px; color:#a07bd6; font-weight:700; }
+.clue-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center; }
+.clue{
+  display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.75);
+  border-radius:18px; padding:10px 12px; animation:fadeIn .35s ease both;
+  font-family:"Baloo 2", "Gowun Dodum", sans-serif; font-weight:700;
+  font-size:clamp(17px, 5vw, 22px); color:#6b5590; line-height:1.2;
 }
-.pic.is-pop{ animation:picPop .45s cubic-bezier(.2,1.4,.4,1) both; }
-@keyframes picPop{ from{ transform:scale(.5); opacity:0;} to{ transform:scale(1); opacity:1;} }
+.clue.is-now{ background:#fff; color:#4a2f75; box-shadow:0 0 0 3px #ffb7e0; }
+.clue-n{
+  flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(135deg,#ffb6da,#c7a9ff); color:#fff; font-size:14px;
+}
+.clue-t{ flex:1; min-width:0; }
+.clue-yes{ flex:none; color:#2fa877; font-size:16px; }
+.clue-ask{ justify-content:center; font-size:clamp(22px, 6.5vw, 28px); color:#e0609d; }
+.think-bar{ height:8px; border-radius:99px; background:rgba(255,255,255,.7); overflow:hidden; opacity:0; transition:opacity .2s; }
+.think-bar.is-on{ opacity:1; }
+.think-bar span{ display:block; height:100%; width:100%; background:linear-gradient(90deg,#ffb2d8,#c6a6ff); }
+.q-heard{ font-size:13px; color:#9a86b8; text-align:center; min-height:17px; }
+.mic-dot{ opacity:.25; }
+.mic-dot.is-on{ opacity:1; animation:pop .6s ease infinite alternate; }
 
 .answer-card{
-  position:absolute; inset:0;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-  background:linear-gradient(160deg, #fffae8, #ffecf6); z-index:2;
+  position:absolute; inset:0; z-index:2;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  background:linear-gradient(160deg, #fffae8, #ffecf6);
   animation:fadeIn .3s ease both;
 }
-.answer-pic{
-  font-size:clamp(70px, 22vw, 130px); line-height:1.1;
-  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-  animation:picPop .5s cubic-bezier(.2,1.4,.4,1) both;
-}
-.answer-label{ font-size:13px; color:#c39a6a; letter-spacing:1px; }
-.answer-text{ font-size:clamp(30px, 9vw, 44px); font-weight:800; color:#e0609d; }
+.answer-label{ font-size:15px; color:#c39a6a; letter-spacing:1px; }
+.answer-text{ font-family:"Baloo 2", sans-serif; font-size:clamp(44px, 14vw, 68px); font-weight:800; color:#e0609d; line-height:1; text-align:center; }
+.answer-ko{ font-size:16px; color:#9a86b8; }
 
-.q-en-big{
-  font-family:"Baloo 2", "Gowun Dodum", sans-serif; font-weight:800;
-  font-size:clamp(20px, 5.8vw, 27px); line-height:1.25; color:#4a2f75;
-  text-align:center; word-break:keep-all;
-}
-.q-en-big.is-speaking{ color:#8d68ff; }
-.home-lead b{ color:#e0609d; }
-.q-heard{ font-size:13px; color:#9a86b8; text-align:center; min-height:17px; }
-
-.hint-text{ letter-spacing:3px; font-size:28px !important; white-space:pre; font-family:"Baloo 2", sans-serif; }
-
-.answer-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:8px; }
-.btn-reveal{
-  border:2px solid #ffd98a; cursor:pointer; font-family:inherit;
-  background:linear-gradient(135deg,#fff6dc,#ffe9b0); color:#9a6a00;
-  font-size:17px; font-weight:700; border-radius:20px; padding:12px 8px;
-  display:flex; align-items:center; justify-content:center; gap:6px;
-  box-shadow:0 8px 18px rgba(224,165,46,.22);
-}
-.btn-reveal:active{ transform:translateY(2px) scale(.99); }
+.drive-tools{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+#screen-play.is-paused .clue-card{ filter:grayscale(.5); opacity:.75; }
+.drive-tip{ font-size:11px; color:#a89ac0; text-align:center; line-height:1.35; }
 
 .result-stamp{ font-size:15px; color:#c27a00; font-weight:700; text-align:center; }
 
 @media (max-height: 640px){
-  .pic-card{ min-height:130px; }
-  .pic{ font-size:64px; }
-  .q-en-big{ font-size:19px; }
+  .clue-card{ min-height:170px; }
+  .clue{ font-size:16px; padding:8px 10px; }
+  .drive-tip{ display:none; }
 }

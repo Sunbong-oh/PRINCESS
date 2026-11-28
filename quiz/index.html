@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Princess Talk · 오늘의 퀴즈</title>
 <meta name="theme-color" content="#fbe3f3" />
-<meta name="description" content="4살 아이를 위한 아주 쉬운 영어 단답형 데일리 퀴즈. 쉬운 영어 설명을 듣고 영어 한 단어로 대답해요. 하루 10문제가 매일 바뀌어요." />
+<meta name="description" content="4살 아이를 위한 영어 스무고개 데일리 퀴즈. 운전 중에도 화면 없이 소리로만 듣고 영어 한 단어로 맞혀요. 하루 10문제가 매일 바뀌어요." />
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="../assets/icon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Gowun+Dodum&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../talk/talk.css?v=20261127b" />
-<link rel="stylesheet" href="quiz.css?v=20261127b" />
+<link rel="stylesheet" href="../talk/talk.css?v=20261128a" />
+<link rel="stylesheet" href="quiz.css?v=20261128a" />
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
@@ -37,16 +37,28 @@
         <p class="brand-sub" id="today-date">—</p>
       </header>
 
-      <p class="home-lead">쉬운 영어 설명을 듣고, 영어 한 단어로 대답해요! <span>“It is yellow. Monkeys love it.” → <b>Banana!</b></span></p>
+      <p class="home-lead">🚗 운전 중에 소리로만 듣는 영어 스무고개! <span>“Is it an animal? — Yes! … What is it?” → <b>Dog!</b></span></p>
 
       <div class="topic-chips" id="topic-chips" aria-label="오늘 나올 주제"></div>
+
+      <div class="set-card">
+        <div class="set-row">
+          <span class="set-label">⏱ 생각할 시간</span>
+          <div class="wait-btns" role="group" aria-label="생각할 시간">
+            <button class="wait-btn" data-wait="4">짧게</button>
+            <button class="wait-btn is-on" data-wait="7">보통</button>
+            <button class="wait-btn" data-wait="10">길게</button>
+          </div>
+        </div>
+        <button class="mic-toggle" id="btn-mic-toggle">🎤 자동 듣기 꺼짐</button>
+      </div>
 
       <div class="week-card">
         <div class="week-stamps" id="week-stamps" aria-label="이번 주 출석 도장"></div>
         <p class="streak" id="streak">—</p>
       </div>
 
-      <button class="btn btn-primary btn-start" id="btn-start">오늘의 퀴즈 시작 ✨</button>
+      <button class="btn btn-primary btn-start" id="btn-start">🚗 오늘의 퀴즈 시작</button>
       <button class="btn btn-ghost is-hidden" id="btn-bonus-home">🎁 보너스 10문제</button>
       <p class="pool-info" id="pool-info">—</p>
 
@@ -55,7 +67,7 @@
         <div class="sticker-list" id="home-sticker-list"></div>
       </div>
 
-      <p class="parent-tip">👩‍👧 부모님 팁: 영어 설명을 천천히 읽어 주세요(🔊도 돼요). 아이가 영어로 대답하면 <b>⭕ 맞았어요</b>!</p>
+      <p class="parent-tip">👩‍👧 부모님 팁: 출발 전에 시작만 누르고 휴대폰은 거치대에 두세요. 소리가 단서 → “Yes!” → 생각할 시간 → 정답 순서로 알아서 진행해요.</p>
     </div>
   </section>
 
@@ -75,38 +87,29 @@
       </div>
 
       <div class="stage">
-        <div class="pic-card">
-          <span class="pic-topic" id="q-topic">—</span>
-          <button class="pic" id="q-pic" aria-label="문제 다시 듣기">❓</button>
+        <div class="clue-card">
+          <div class="clue-head">
+            <span class="pic-topic" id="q-topic">—</span>
+            <span class="clue-step" id="clue-step">—</span>
+          </div>
+          <ol class="clue-list" id="clue-list" aria-live="polite"></ol>
+          <div class="think-bar" id="think-bar" aria-hidden="true"><span></span></div>
+          <p class="q-heard"><span class="mic-dot" id="mic-dot" aria-hidden="true">🎤</span> <span id="q-heard"></span></p>
 
           <div class="answer-card is-hidden" id="answer-card" aria-live="polite">
-            <span class="answer-pic" id="answer-pic">—</span>
-            <span class="answer-label">정답</span>
+            <span class="answer-label">It's…</span>
             <span class="answer-text" id="answer-text">—</span>
+            <span class="answer-ko" id="answer-ko">—</span>
           </div>
         </div>
 
-        <div class="ask">
-          <p class="q-en-big" id="q-text">—</p>
-          <p class="q-ko" id="q-ko"></p>
-          <p class="q-heard" id="q-heard"></p>
-
-          <div class="ask-tools">
-            <button class="tool" id="btn-hear"><span>🔊</span> 다시 듣기</button>
-            <button class="tool" id="btn-hint"><span>💡</span> 힌트</button>
-            <button class="tool tool-mic" id="btn-mic"><span>🎤</span> 말해보기</button>
-          </div>
-
-          <div class="hint-card is-hidden" id="hint-card">
-            <p class="hint-label">It starts with… (이 글자로 시작해요)</p>
-            <p class="hint-text" id="hint-text">—</p>
-          </div>
-
-          <div class="answer-row">
-            <button class="btn-reveal" id="btn-reveal"><span>👀</span> 정답 보기</button>
-            <button class="btn btn-pass" id="btn-pass"><span class="pass-mark">⭕</span> 맞았어요</button>
-          </div>
+        <div class="drive-tools">
+          <button class="tool" id="btn-pause"><span>⏸</span> 잠깐</button>
+          <button class="tool" id="btn-replay"><span>🔁</span> 처음부터</button>
+          <button class="tool" id="btn-skip"><span>⏭</span> 다음 단서</button>
         </div>
+        <button class="btn btn-pass" id="btn-pass"><span class="pass-mark">⭕</span> 맞았어요</button>
+        <p class="drive-tip">🚗 누르지 않아도 끝까지 자동으로 들려줘요. 아이가 맞히면 신호 대기 때 ⭕를 눌러 주세요.</p>
       </div>
     </div>
 
@@ -122,7 +125,7 @@
       <div class="result-stars" id="result-stars"></div>
       <p class="result-stamp" id="result-stamp"></p>
       <div class="result-stickers" id="result-stickers"></div>
-      <button class="btn btn-primary btn-xl" id="btn-again">🔁 다시 풀기</button>
+      <button class="btn btn-primary btn-xl" id="btn-again">🔁 다시 듣기</button>
       <button class="btn btn-ghost" id="btn-bonus">🎁 보너스 10문제</button>
       <button class="btn btn-ghost" id="btn-home">🏠 처음으로</button>
     </div>
@@ -132,7 +135,7 @@
 
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<script src="quiz-data.js?v=20261127b"></script>
-<script src="quiz.js?v=20261127b"></script>
+<script src="quiz-data.js?v=20261128a"></script>
+<script src="quiz.js?v=20261128a"></script>
 </body>
 </html>
