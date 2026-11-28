@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Princess Talk · 오늘의 퀴즈</title>
 <meta name="theme-color" content="#fbe3f3" />
-<meta name="description" content="4살 아이를 위한 영어 스무고개 데일리 퀴즈. 운전 중에도 화면 없이 소리로만 듣고 영어 한 단어로 맞혀요. 하루 10문제가 매일 바뀌어요." />
+<meta name="description" content="엄마가 읽어 주는 4살 영어 수수께끼. 쉬운 영어 설명 두 문장을 듣고 영어 한 단어로 맞혀요. 하루 10문제가 매일 바뀌어요." />
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="../assets/icon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Gowun+Dodum&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../talk/talk.css?v=20261128a" />
-<link rel="stylesheet" href="quiz.css?v=20261128a" />
+<link rel="stylesheet" href="../talk/talk.css?v=20261128b" />
+<link rel="stylesheet" href="quiz.css?v=20261128b" />
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
@@ -37,21 +37,9 @@
         <p class="brand-sub" id="today-date">—</p>
       </header>
 
-      <p class="home-lead">🚗 운전 중에 소리로만 듣는 영어 스무고개! <span>“Is it an animal? — Yes! … What is it?” → <b>Dog!</b></span></p>
+      <p class="home-lead">엄마가 읽어 주는 영어 수수께끼! <span>It is very sweet. You can eat it at a birthday party. What is it? → <b>Cake!</b></span></p>
 
       <div class="topic-chips" id="topic-chips" aria-label="오늘 나올 주제"></div>
-
-      <div class="set-card">
-        <div class="set-row">
-          <span class="set-label">⏱ 생각할 시간</span>
-          <div class="wait-btns" role="group" aria-label="생각할 시간">
-            <button class="wait-btn" data-wait="4">짧게</button>
-            <button class="wait-btn is-on" data-wait="7">보통</button>
-            <button class="wait-btn" data-wait="10">길게</button>
-          </div>
-        </div>
-        <button class="mic-toggle" id="btn-mic-toggle">🎤 자동 듣기 꺼짐</button>
-      </div>
 
       <div class="week-card">
         <div class="week-stamps" id="week-stamps" aria-label="이번 주 출석 도장"></div>
@@ -67,7 +55,7 @@
         <div class="sticker-list" id="home-sticker-list"></div>
       </div>
 
-      <p class="parent-tip">👩‍👧 부모님 팁: 출발 전에 시작만 누르고 휴대폰은 거치대에 두세요. 소리가 단서 → “Yes!” → 생각할 시간 → 정답 순서로 알아서 진행해요.</p>
+      <p class="parent-tip">👩‍👧 엄마 팁: 영어 두 문장과 “What is it?”을 천천히 읽어 주세요. 아이가 맞히면 <b>⭕ 맞혔어요</b>, 모르면 <b>👀 정답 보기</b>!</p>
     </div>
   </section>
 
@@ -90,11 +78,10 @@
         <div class="clue-card">
           <div class="clue-head">
             <span class="pic-topic" id="q-topic">—</span>
-            <span class="clue-step" id="clue-step">—</span>
+            <span class="clue-step" id="q-num">—</span>
           </div>
-          <ol class="clue-list" id="clue-list" aria-live="polite"></ol>
-          <div class="think-bar" id="think-bar" aria-hidden="true"><span></span></div>
-          <p class="q-heard"><span class="mic-dot" id="mic-dot" aria-hidden="true">🎤</span> <span id="q-heard"></span></p>
+          <div class="clue-lines" id="clue-lines"></div>
+          <p class="clue-ko" id="clue-ko"></p>
 
           <div class="answer-card is-hidden" id="answer-card" aria-live="polite">
             <span class="answer-label">It's…</span>
@@ -103,13 +90,16 @@
           </div>
         </div>
 
-        <div class="drive-tools">
-          <button class="tool" id="btn-pause"><span>⏸</span> 잠깐</button>
-          <button class="tool" id="btn-replay"><span>🔁</span> 처음부터</button>
-          <button class="tool" id="btn-skip"><span>⏭</span> 다음 단서</button>
+        <div class="mini-tools">
+          <button class="tool" id="btn-speak"><span>🔊</span> 읽어 주기</button>
+          <button class="tool" id="btn-ko"><span>🇰🇷</span> 한국어 뜻</button>
         </div>
-        <button class="btn btn-pass" id="btn-pass"><span class="pass-mark">⭕</span> 맞았어요</button>
-        <p class="drive-tip">🚗 누르지 않아도 끝까지 자동으로 들려줘요. 아이가 맞히면 신호 대기 때 ⭕를 눌러 주세요.</p>
+        <button class="btn-reveal btn-reveal-wide" id="btn-reveal"><span>👀</span> 정답 보기</button>
+        <div class="nav-row">
+          <button class="nav-btn" id="btn-prev"><span>◀</span> 이전</button>
+          <button class="btn btn-pass" id="btn-pass"><span class="pass-mark">⭕</span> 맞혔어요</button>
+          <button class="nav-btn" id="btn-next">다음 <span>▶</span></button>
+        </div>
       </div>
     </div>
 
@@ -125,7 +115,7 @@
       <div class="result-stars" id="result-stars"></div>
       <p class="result-stamp" id="result-stamp"></p>
       <div class="result-stickers" id="result-stickers"></div>
-      <button class="btn btn-primary btn-xl" id="btn-again">🔁 다시 듣기</button>
+      <button class="btn btn-primary btn-xl" id="btn-again">🔁 다시 풀기</button>
       <button class="btn btn-ghost" id="btn-bonus">🎁 보너스 10문제</button>
       <button class="btn btn-ghost" id="btn-home">🏠 처음으로</button>
     </div>
@@ -135,7 +125,7 @@
 
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<script src="quiz-data.js?v=20261128a"></script>
-<script src="quiz.js?v=20261128a"></script>
+<script src="quiz-data.js?v=20261128b"></script>
+<script src="quiz.js?v=20261128b"></script>
 </body>
 </html>

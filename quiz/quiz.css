@@ -29,29 +29,15 @@
 .parent-tip{ text-align:center; font-size:11.5px; color:#a89ac0; line-height:1.4; }
 .parent-tip b{ color:#2fa877; }
 
-/* ---------- 설정 ---------- */
-.set-card{
-  background:rgba(255,255,255,.78); border:2px solid #fff; border-radius:22px;
-  padding:10px 12px; box-shadow:var(--shadow-soft); display:flex; flex-direction:column; gap:8px;
-}
-.set-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
-.set-label{ font-size:13px; color:#7c679a; white-space:nowrap; }
-.wait-btns{ display:flex; gap:4px; }
-.wait-btn, .mic-toggle{
-  border:2px solid #efe4ff; background:#fff; color:#8a72ad; font-family:inherit;
-  font-size:13px; border-radius:999px; padding:6px 11px; cursor:pointer;
-}
-.wait-btn.is-on, .mic-toggle.is-on{ background:linear-gradient(135deg,#ffc6e0,#d3bcff); color:#5c3d8c; border-color:transparent; font-weight:700; }
-.mic-toggle:disabled{ opacity:.55; }
-
 .parent-tip{ text-align:center; font-size:11.5px; color:#a89ac0; line-height:1.4; }
+.parent-tip b{ color:#2fa877; }
 .home-lead b{ color:#e0609d; }
 
-/* ---------- 문제 화면 (소리 중심, 글자는 부모님 확인용) ---------- */
+/* ---------- 문제 화면 (엄마가 읽기 좋게 큰 글자) ---------- */
 .topbar-gap{ width:36px; flex:none; }
 .clue-card{
-  position:relative; flex:1 1 auto; min-height:220px;
-  border-radius:26px; border:3px solid #fff; padding:12px 14px;
+  position:relative; flex:1 1 auto; min-height:240px;
+  border-radius:26px; border:3px solid #fff; padding:14px 16px;
   background:linear-gradient(160deg, #ffe8f4 0%, #efe6ff 55%, #e5f3ff 100%);
   box-shadow:var(--shadow-card); overflow:hidden;
   display:flex; flex-direction:column; gap:10px;
@@ -61,28 +47,14 @@
   background:rgba(255,255,255,.9); color:#8a6fb0; font-size:12.5px;
   padding:5px 10px; border-radius:999px; box-shadow:0 4px 10px rgba(126,82,160,.12);
 }
-.clue-step{ font-size:13px; color:#a07bd6; font-weight:700; }
-.clue-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center; }
-.clue{
-  display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.75);
-  border-radius:18px; padding:10px 12px; animation:fadeIn .35s ease both;
-  font-family:"Baloo 2", "Gowun Dodum", sans-serif; font-weight:700;
-  font-size:clamp(17px, 5vw, 22px); color:#6b5590; line-height:1.2;
+.clue-step{ font-family:"Baloo 2", sans-serif; font-size:15px; color:#a07bd6; font-weight:800; }
+.clue-lines{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:12px; animation:fadeIn .35s ease both; }
+.clue-line{
+  font-family:"Baloo 2", "Gowun Dodum", sans-serif; font-weight:800;
+  font-size:clamp(24px, 7.4vw, 34px); line-height:1.2; color:#4a2f75; text-align:center;
 }
-.clue.is-now{ background:#fff; color:#4a2f75; box-shadow:0 0 0 3px #ffb7e0; }
-.clue-n{
-  flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
-  background:linear-gradient(135deg,#ffb6da,#c7a9ff); color:#fff; font-size:14px;
-}
-.clue-t{ flex:1; min-width:0; }
-.clue-yes{ flex:none; color:#2fa877; font-size:16px; }
-.clue-ask{ justify-content:center; font-size:clamp(22px, 6.5vw, 28px); color:#e0609d; }
-.think-bar{ height:8px; border-radius:99px; background:rgba(255,255,255,.7); overflow:hidden; opacity:0; transition:opacity .2s; }
-.think-bar.is-on{ opacity:1; }
-.think-bar span{ display:block; height:100%; width:100%; background:linear-gradient(90deg,#ffb2d8,#c6a6ff); }
-.q-heard{ font-size:13px; color:#9a86b8; text-align:center; min-height:17px; }
-.mic-dot{ opacity:.25; }
-.mic-dot.is-on{ opacity:1; animation:pop .6s ease infinite alternate; }
+.clue-ask{ color:#e0609d; margin-top:4px; }
+.clue-ko{ font-size:14px; color:#9a86b8; text-align:center; line-height:1.4; }
 
 .answer-card{
   position:absolute; inset:0; z-index:2;
@@ -90,18 +62,32 @@
   background:linear-gradient(160deg, #fffae8, #ffecf6);
   animation:fadeIn .3s ease both;
 }
-.answer-label{ font-size:15px; color:#c39a6a; letter-spacing:1px; }
-.answer-text{ font-family:"Baloo 2", sans-serif; font-size:clamp(44px, 14vw, 68px); font-weight:800; color:#e0609d; line-height:1; text-align:center; }
-.answer-ko{ font-size:16px; color:#9a86b8; }
+.answer-label{ font-family:"Baloo 2", sans-serif; font-size:18px; color:#c39a6a; }
+.answer-text{ font-family:"Baloo 2", sans-serif; font-size:clamp(48px, 15vw, 72px); font-weight:800; color:#e0609d; line-height:1; text-align:center; }
+.answer-ko{ font-size:18px; color:#9a86b8; }
 
-.drive-tools{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
-#screen-play.is-paused .clue-card{ filter:grayscale(.5); opacity:.75; }
-.drive-tip{ font-size:11px; color:#a89ac0; text-align:center; line-height:1.35; }
+.mini-tools{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.btn-reveal{
+  border:2px solid #ffd98a; cursor:pointer; font-family:inherit;
+  background:linear-gradient(135deg,#fff6dc,#ffe9b0); color:#9a6a00;
+  font-size:18px; font-weight:700; border-radius:20px; padding:12px 8px;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  box-shadow:0 8px 18px rgba(224,165,46,.22);
+}
+.btn-reveal:active{ transform:translateY(2px) scale(.99); }
+.nav-row{ display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.8fr); gap:6px; }
+.nav-btn{
+  border:2px solid #efe4ff; background:#fff; color:#7b5aa6; font-family:inherit;
+  font-size:16px; font-weight:700; border-radius:20px; cursor:pointer;
+  box-shadow:var(--shadow-soft);
+}
+.nav-btn:disabled{ opacity:.4; }
+.nav-row .btn-pass{ font-size:19px; padding:12px 6px; }
+.btn-pass.is-done{ filter:saturate(.6); }
 
 .result-stamp{ font-size:15px; color:#c27a00; font-weight:700; text-align:center; }
 
 @media (max-height: 640px){
-  .clue-card{ min-height:170px; }
-  .clue{ font-size:16px; padding:8px 10px; }
-  .drive-tip{ display:none; }
+  .clue-card{ min-height:190px; }
+  .clue-line{ font-size:22px; }
 }
